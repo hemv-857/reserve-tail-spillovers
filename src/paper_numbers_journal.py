@@ -114,8 +114,8 @@ def numbers(cfg: dict, paths: Paths) -> dict[str, str]:
     rbf = T / "centring_robustness.csv"
     if rbf.exists():
         rb = pd.read_csv(rbf)
-        out["robSpecs"] = str(rb["spec"].nunique())
         words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+        out["robSpecs"] = words[rb["spec"].nunique()]
         for m in ("centred", "uncentred"):
             for e, tag in EP.items():
                 sub = rb[(rb["index"] == m) & (rb["episode"] == e)]
