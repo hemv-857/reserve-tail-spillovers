@@ -10,7 +10,7 @@ Stages (default: all, in order): tests data build analysis robustness figures ta
   centring   journal version: offset term in uncentred quantile connectedness (closed form, Monte Carlo, application)
   figures    Figures 1-6
   tables     Tables 1-7 + macros.tex with every number quoted in the paper
-  paper      pdflatex + bibtex of paper/main.tex
+  paper      pdflatex + bibtex of paper/main.tex -> paper/Varshney_2026_Reserves_Tail_Spillovers_India.pdf
 """
 from __future__ import annotations
 
@@ -97,10 +97,11 @@ def main() -> None:
         write_macros(paths, key_numbers(cfg, paths))
     if "paper" in stages and not args.synthetic:
         paper = ROOT / "paper"
-        for cmd in (["pdflatex", "-interaction=nonstopmode", "main.tex"], ["bibtex", "main"],
-                    ["pdflatex", "-interaction=nonstopmode", "main.tex"], ["pdflatex", "-interaction=nonstopmode", "main.tex"]):
+        job = "Varshney_2026_Reserves_Tail_Spillovers_India"
+        tex = ["pdflatex", "-interaction=nonstopmode", f"-jobname={job}", "main.tex"]
+        for cmd in (tex, ["bibtex", job], tex, tex):
             subprocess.run(cmd, cwd=paper, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        log.info("paper built: %s", (paper / "main.pdf").exists())
+        log.info("paper built: %s", (paper / f"{job}.pdf").exists())
     log.info("done in %.1f min", (time.time() - t0) / 60)
 
 

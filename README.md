@@ -7,7 +7,8 @@ weaker tail transmission, and whether a buffer net of the RBI's forward book doe
 - Pre-registered primary tests: [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) (committed before any estimation; see `git log`)
 - Decisions and deviations from the plan: [DECISIONS.md](DECISIONS.md)
 - Limitations: [LIMITATIONS.md](LIMITATIONS.md)
-- Paper: [paper/main.pdf](paper/main.pdf); extended abstract: [paper/extended_abstract.md](paper/extended_abstract.md)
+- Journal manuscript (ASMBI, QRD 2027): [paper_journal/Varshney_2026_Spurious_Tail_Spillovers.pdf](paper_journal/Varshney_2026_Spurious_Tail_Spillovers.pdf), Supporting Information [paper_journal/Varshney_2026_Spurious_Tail_Spillovers_Supplement.pdf](paper_journal/Varshney_2026_Spurious_Tail_Spillovers_Supplement.pdf)
+- Conference paper: [paper/Varshney_2026_Reserves_Tail_Spillovers_India.pdf](paper/Varshney_2026_Reserves_Tail_Spillovers_India.pdf); extended abstract: [paper/extended_abstract.md](paper/extended_abstract.md)
 - Literature check: [notes/literature_verification.md](notes/literature_verification.md), [notes/contributions_note.md](notes/contributions_note.md)
 
 ## Replicate
