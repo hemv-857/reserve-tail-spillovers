@@ -1,0 +1,353 @@
+{
+  "p": 1,
+  "tau": 0.95,
+  "n_windows": 793,
+  "mean_uncentred": 59.76151168528218,
+  "mean_offset_only": 56.25323344051346,
+  "mean_centred": 26.088040422084504,
+  "mean_hit": 23.093516322452412,
+  "corr_uncentred_offset": 0.27588198064462677,
+  "sd_uncentred": 1.5527756419500889,
+  "sd_offset_only": 0.7161127479848177,
+  "sd_uncentred_minus_offset": 1.5199963374286045,
+  "episodes": [
+    {
+      "index": "uncentred",
+      "episode": "taper_2013",
+      "label": "Taper tantrum",
+      "baseline_mean": 59.624482804720174,
+      "episode_mean": 61.439116912909,
+      "diff": 1.8146341081888275,
+      "se_hac": 0.48448599989122026,
+      "p": 0.00018004699255268875,
+      "n_windows": 19,
+      "p_holm": 0.0005401409776580662
+    },
+    {
+      "index": "uncentred",
+      "episode": "em_2018",
+      "label": "EM sell-off 2018",
+      "baseline_mean": 59.624482804720174,
+      "episode_mean": 60.652689630684726,
+      "diff": 1.0282068259645512,
+      "se_hac": 0.249484565469578,
+      "p": 3.7670055230073936e-05,
+      "n_windows": 37,
+      "p_holm": 0.00015068022092029574
+    },
+    {
+      "index": "uncentred",
+      "episode": "covid_2020",
+      "label": "COVID shock",
+      "baseline_mean": 59.624482804720174,
+      "episode_mean": 58.59369887317219,
+      "diff": -1.0307839315479892,
+      "se_hac": 0.24621419930305624,
+      "p": 2.8324745860175503e-05,
+      "n_windows": 9,
+      "p_holm": 0.0001416237293008775
+    },
+    {
+      "index": "uncentred",
+      "episode": "fed_2022",
+      "label": "Fed tightening / Russia-Ukraine",
+      "baseline_mean": 59.624482804720174,
+      "episode_mean": 59.88717964572063,
+      "diff": 0.26269684100045493,
+      "se_hac": 0.33920976200463365,
+      "p": 0.43867197376180656,
+      "n_windows": 34,
+      "p_holm": 0.43867197376180656
+    },
+    {
+      "index": "uncentred",
+      "episode": "westasia_2026",
+      "label": "West Asia / oil shock",
+      "baseline_mean": 59.624482804720174,
+      "episode_mean": 60.560061380599265,
+      "diff": 0.9355785758790941,
+      "se_hac": 0.3380692280555328,
+      "p": 0.0056502406872611655,
+      "n_windows": 39,
+      "p_holm": 0.011300481374522331
+    },
+    {
+      "index": "offset_only",
+      "episode": "taper_2013",
+      "label": "Taper tantrum",
+      "baseline_mean": 56.30407912498539,
+      "episode_mean": 56.06038701705419,
+      "diff": -0.2436921079312013,
+      "se_hac": 0.11925558892373249,
+      "p": 0.041008513646261735,
+      "n_windows": 19,
+      "p_holm": 0.1230255409387852
+    },
+    {
+      "index": "offset_only",
+      "episode": "em_2018",
+      "label": "EM sell-off 2018",
+      "baseline_mean": 56.30407912498539,
+      "episode_mean": 55.625984827240984,
+      "diff": -0.678094297744405,
+      "se_hac": 0.18612495123725523,
+      "p": 0.00026924765929926613,
+      "n_windows": 37,
+      "p_holm": 0.0010769906371970645
+    },
+    {
+      "index": "offset_only",
+      "episode": "covid_2020",
+      "label": "COVID shock",
+      "baseline_mean": 56.30407912498539,
+      "episode_mean": 54.96890542894266,
+      "diff": -1.335173696042731,
+      "se_hac": 0.19522284337722717,
+      "p": 7.9620625061315e-12,
+      "n_windows": 9,
+      "p_holm": 3.9810312530657497e-11
+    },
+    {
+      "index": "offset_only",
+      "episode": "fed_2022",
+      "label": "Fed tightening / Russia-Ukraine",
+      "baseline_mean": 56.30407912498539,
+      "episode_mean": 56.47006361070092,
+      "diff": 0.1659844857155239,
+      "se_hac": 0.12526393766980068,
+      "p": 0.18514528815493925,
+      "n_windows": 34,
+      "p_holm": 0.3702905763098785
+    },
+    {
+      "index": "offset_only",
+      "episode": "westasia_2026",
+      "label": "West Asia / oil shock",
+      "baseline_mean": 56.30407912498539,
+      "episode_mean": 56.19567148475517,
+      "diff": -0.10840764023022603,
+      "se_hac": 0.16713745898361762,
+      "p": 0.5165881191443763,
+      "n_windows": 39,
+      "p_holm": 0.5165881191443763
+    },
+    {
+      "index": "centred",
+      "episode": "taper_2013",
+      "label": "Taper tantrum",
+      "baseline_mean": 25.477050882184155,
+      "episode_mean": 32.261729951944616,
+      "diff": 6.784679069760461,
+      "se_hac": 2.3965550341122395,
+      "p": 0.004640079796514025,
+      "n_windows": 19,
+      "p_holm": 0.0185603191860561
+    },
+    {
+      "index": "centred",
+      "episode": "em_2018",
+      "label": "EM sell-off 2018",
+      "baseline_mean": 25.477050882184155,
+      "episode_mean": 25.514041484621522,
+      "diff": 0.03699060243736698,
+      "se_hac": 0.8169842435641764,
+      "p": 0.9638865132999992,
+      "n_windows": 37,
+      "p_holm": 0.9638865132999992
+    },
+    {
+      "index": "centred",
+      "episode": "covid_2020",
+      "label": "COVID shock",
+      "baseline_mean": 25.477050882184155,
+      "episode_mean": 26.64164780397059,
+      "diff": 1.1645969217864336,
+      "se_hac": 0.8424570038170558,
+      "p": 0.16685461339935248,
+      "n_windows": 9,
+      "p_holm": 0.5005638401980574
+    },
+    {
+      "index": "centred",
+      "episode": "fed_2022",
+      "label": "Fed tightening / Russia-Ukraine",
+      "baseline_mean": 25.477050882184155,
+      "episode_mean": 26.75150475737058,
+      "diff": 1.2744538751864247,
+      "se_hac": 1.1429079688899506,
+      "p": 0.2648086215869223,
+      "n_windows": 34,
+      "p_holm": 0.5296172431738446
+    },
+    {
+      "index": "centred",
+      "episode": "westasia_2026",
+      "label": "West Asia / oil shock",
+      "baseline_mean": 25.477050882184155,
+      "episode_mean": 33.18023925328477,
+      "diff": 7.703188371100616,
+      "se_hac": 1.4675355774084375,
+      "p": 1.528738472093797e-07,
+      "n_windows": 39,
+      "p_holm": 7.643692360468986e-07
+    },
+    {
+      "index": "hit",
+      "episode": "taper_2013",
+      "label": "Taper tantrum",
+      "baseline_mean": 22.446746773631975,
+      "episode_mean": 33.63109392418062,
+      "diff": 11.184347150548644,
+      "se_hac": 3.0671462291645697,
+      "p": 0.00026583700865345295,
+      "n_windows": 19,
+      "p_holm": 0.0007975110259603589
+    },
+    {
+      "index": "hit",
+      "episode": "em_2018",
+      "label": "EM sell-off 2018",
+      "baseline_mean": 22.446746773631975,
+      "episode_mean": 23.167159615331435,
+      "diff": 0.7204128416994596,
+      "se_hac": 1.229384329411452,
+      "p": 0.5578789997286371,
+      "n_windows": 37,
+      "p_holm": 0.5578789997286371
+    },
+    {
+      "index": "hit",
+      "episode": "covid_2020",
+      "label": "COVID shock",
+      "baseline_mean": 22.446746773631975,
+      "episode_mean": 27.213215688153678,
+      "diff": 4.7664689145217025,
+      "se_hac": 1.4409776166677097,
+      "p": 0.0009403120227909953,
+      "n_windows": 9,
+      "p_holm": 0.0018806240455819907
+    },
+    {
+      "index": "hit",
+      "episode": "fed_2022",
+      "label": "Fed tightening / Russia-Ukraine",
+      "baseline_mean": 22.446746773631975,
+      "episode_mean": 17.67214093004347,
+      "diff": -4.774605843588505,
+      "se_hac": 1.241043372220299,
+      "p": 0.00011945038540455403,
+      "n_windows": 34,
+      "p_holm": 0.0004778015416182161
+    },
+    {
+      "index": "hit",
+      "episode": "westasia_2026",
+      "label": "West Asia / oil shock",
+      "baseline_mean": 22.446746773631975,
+      "episode_mean": 32.52799702139167,
+      "diff": 10.081250247759696,
+      "se_hac": 1.246530344291185,
+      "p": 6.092746490841304e-16,
+      "n_windows": 39,
+      "p_holm": 3.0463732454206522e-15
+    }
+  ],
+  "buffer_links": [
+    {
+      "index": "uncentred",
+      "buffer": "B1",
+      "slope": -0.3308271166617266,
+      "se_hac": 0.20922952477590753,
+      "p": 0.11383953446336191,
+      "n_windows": 793
+    },
+    {
+      "index": "uncentred",
+      "buffer": "B2",
+      "slope": -0.13814089926084225,
+      "se_hac": 0.18744974080177787,
+      "p": 0.4611533635562457,
+      "n_windows": 793
+    },
+    {
+      "index": "uncentred",
+      "buffer": "B3",
+      "slope": -0.2659084016103381,
+      "se_hac": 0.27554758532985313,
+      "p": 0.334535756330683,
+      "n_windows": 793
+    },
+    {
+      "index": "uncentred",
+      "buffer": "B4",
+      "slope": -0.34065854089461617,
+      "se_hac": 0.19253925666481259,
+      "p": 0.07684483346712438,
+      "n_windows": 793
+    },
+    {
+      "index": "centred",
+      "buffer": "B1",
+      "slope": -0.2229715750535611,
+      "se_hac": 0.5727974281946121,
+      "p": 0.6970780788067372,
+      "n_windows": 793
+    },
+    {
+      "index": "centred",
+      "buffer": "B2",
+      "slope": 0.015596258433570691,
+      "se_hac": 0.42819760066160634,
+      "p": 0.9709450429225175,
+      "n_windows": 793
+    },
+    {
+      "index": "centred",
+      "buffer": "B3",
+      "slope": 0.6387924799076184,
+      "se_hac": 0.8528271045184947,
+      "p": 0.4538395522458497,
+      "n_windows": 793
+    },
+    {
+      "index": "centred",
+      "buffer": "B4",
+      "slope": -0.14768336297543455,
+      "se_hac": 0.45751168845075657,
+      "p": 0.7468490472591356,
+      "n_windows": 793
+    },
+    {
+      "index": "hit",
+      "buffer": "B1",
+      "slope": 0.7628322690369708,
+      "se_hac": 1.3614139510807752,
+      "p": 0.5752587815171069,
+      "n_windows": 793
+    },
+    {
+      "index": "hit",
+      "buffer": "B2",
+      "slope": 1.298979779415336,
+      "se_hac": 0.8043227343334666,
+      "p": 0.10631108164573912,
+      "n_windows": 793
+    },
+    {
+      "index": "hit",
+      "buffer": "B3",
+      "slope": 1.9565872038286591,
+      "se_hac": 1.5381251253426538,
+      "p": 0.20335185803660405,
+      "n_windows": 793
+    },
+    {
+      "index": "hit",
+      "buffer": "B4",
+      "slope": 0.43794865061561805,
+      "se_hac": 1.078813608808081,
+      "p": 0.6847764332222699,
+      "n_windows": 793
+    }
+  ]
+}

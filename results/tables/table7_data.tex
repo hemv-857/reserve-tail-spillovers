@@ -1,0 +1,20 @@
+\scriptsize
+\begin{tabular}{p{2.0cm}p{5.6cm}p{3.3cm}p{2.3cm}}
+\toprule
+Variable & Definition & Source & Timing \\
+\midrule
+$\Delta$VIX & CBOE VIX close, first difference (points) & fred:VIXCLS & last obs.\ dated $<t$ \\
+$\Delta$US 10Y & 10-year Treasury constant-maturity yield, change (bp) & fred:DGS10 & last obs.\ dated $<t$ \\
+Dollar & Nominal broad dollar index (Fed), 100$\times$log change & fred:DTWEXBGS & last obs.\ dated $<t$ \\
+Brent & Brent crude price, 100$\times$log change & fred:DCOILBRENTEU & last obs.\ dated $<t$ \\
+INR & INR per USD, 100$\times$log change (+ = depreciation) & fred:DEXINUS & last obs.\ dated $<t$ \\
+Nifty stress & Nifty 50 price index, $-$100$\times$log change & yahoo:\textasciicircum{}NSEI & same day $t$ \\
+India VIX & NSE India VIX (lagged control, robustness) & yahoo:\textasciicircum{}INDIAVIX & same day $t$ \\
+G-sec 10Y & 10-year benchmark yield, change (bp) & not available (manual file absent) & -- \\
+\midrule
+B1 & Official reserve assets (USD bn) & IMF IRFCL (RBI), monthly & month-end + 35 days \\
+B2 & B1 / trailing 12-month average monthly imports (months) & IMF IMTS, monthly & month-end + 60 days \\
+B3 & B1 / short-term external debt, original maturity & QEDS (World Bank/IMF), quarterly & quarter-end + 100 days \\
+B4 & B1 + net forward position (short + long forwards/futures vs rupee, maturities up to one year only) & IMF IRFCL Sec.\ II.2, monthly & month-end + 35 days \\
+\bottomrule
+\end{tabular}

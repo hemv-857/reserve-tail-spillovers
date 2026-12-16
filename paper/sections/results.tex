@@ -1,0 +1,123 @@
+\section{Results}\label{sec:results}
+
+Throughout, outcomes are stress-signed (positive = rupee depreciation or equity loss, in percent), global shocks are scaled to one standard deviation and dated to the Indian day on which they can first be priced, and buffers are lagged by their publication dates. We report the pre-registered tests first in each subsection and label everything else as exploratory.
+
+\subsection{Tail amplification (RQ1)}
+
+Table~\ref{tab:qr} reports the baseline quantile regressions and Figure~\ref{fig:process} the full quantile processes. \textbf{The pre-registered test P1 does not support tail amplification for the rupee.} For the VIX, the 95th-percentile slope is \bInrVixNinetyFive{} percentage points of daily depreciation per one-standard-deviation shock against \bInrVixFifty{} at the median; the difference (\dInrVix{}, 95\% CI [\dInrVixLo, \dInrVixHi]) has a Holm-adjusted $p$ \poneVixHolm{}. For Brent the two slopes are almost identical (\bInrBrentNinetyFive{} and \bInrBrentFifty{}; Holm $p$ \poneBrentHolm{}). Both shocks move the rupee only a little on a typical day or a bad one (Table~\ref{tab:p1}).
+
+The exploratory results point to a different channel. The rupee co-moves far more with the broad dollar index than with any other global variable, and more so in the stress tail: \bInrUsdNinetyFive{} at $\tau=0.95$ against \bInrUsdFifty{} at the median, a difference of \dInrUsd{} (95\% CI [\dInrUsdLo, \dInrUsdHi], $p$ \dInrUsdP{}). The tail slope is about \dInrUsdRatio{} times the median slope, and the process in Figure~\ref{fig:process} is U-shaped: the dollar matters most for both very good and very bad rupee days. This is co-movement, not transmission. The broad index contains the rupee, and both series are fixed at the New York noon, so they move together on the same day by construction and the regression cannot tell which way causation runs. With the advanced-foreign-economies index, which excludes India, the tail slope is \revAfeTail{} against \revAfeMed{} at the median (difference \revAfeDiff{}, $p$ \revAfeDiffP{}; Section~\ref{sec:posthoc}). The tail amplification survives, but the slope is about \revAfeShrink\% smaller. A rise in the US 10-year yield is associated with slight rupee \emph{appreciation} at every quantile (for example \bInrUstenNinetyFive{} at $\tau=0.95$), which we read as US yields rising on good US growth news on average rather than as a stress channel. For equities, the VIX dominates (\bNiftyVixFifty{} at the median, \bNiftyVixNinetyFive{} at $\tau=0.95$), but none of the tail-versus-median differences is significant. Quantile curves rarely cross (\crossInr\% of fitted rupee observations), so rearrangement makes no practical difference.
+
+\begin{table}[!htbp]
+\centering
+\caption{P1: tail versus median slopes for INR depreciation (pre-registered)}\label{tab:p1}
+\fittable{tables/tableP1.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Slopes in percentage points of daily INR depreciation per one-standard-deviation shock. Moving-block bootstrap (block 15 days, 1,000 replications); two-sided $p$-values; Holm correction within the family of two tests.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Baseline quantile regressions: slopes per one-standard-deviation global shock}\label{tab:qr}
+\fittable{tables/table2_qr.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Each row reports $b_j(\tau)$ from equation~(\ref{eq:base}); 95\% block-bootstrap intervals below estimates (OLS: HC1 standard error). Last column: tail-minus-median difference with its bootstrap interval. $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_quantile_process.pdf}
+\caption{Quantile processes $b_j(\tau)$ for the rupee (top) and equity stress (bottom), with 95\% moving-block-bootstrap bands; dashed lines are OLS slopes.}\label{fig:process}
+\end{figure}
+
+\subsection{Do larger buffers dampen tail transmission? (RQ2)}
+
+Table~\ref{tab:inter} reports the interaction coefficients $\gamma(\tau)$ for all four buffers, and Figure~\ref{fig:inter} plots them across quantiles for the headline (B1) and net-of-forward (B4) buffers. \textbf{The pre-registered test P2 finds no reliable dampening.} At $\tau=0.95$ the VIX interactions are small and positive (\gInrVixBfourNinetyFive{} with B4, \gInrVixBoneNinetyFive{} with B1), and the Brent interactions are negative but imprecise (\gInrBrentBfourNinetyFive{}, raw $p$ \gInrBrentBfourNinetyFiveP{}; \gInrBrentBoneNinetyFive{}, raw $p$ \gInrBrentBoneNinetyFiveP{}). None of the four primary coefficients is significant after Holm correction (adjusted $p$-values range from $p$ \ptwoBrentBfourHolm{} to $p$ \ptwoVixBfourHolm{}; Table~\ref{tab:p2p3}).
+
+\paragraph{What the nulls rule out.} A null is only as informative as its interval (Table~\ref{tab:nulls}). For the VIX, the 95\% interval for $\gamma(0.95)$ with B4 is [\nullPtwoVixBfourLo, \nullPtwoVixBfourHi]. The data therefore exclude a dampening larger than \nullPtwoVixBfourExcl{} percentage points (\nullPtwoVixBfourBp{} bp of daily depreciation) per standard deviation of buffer, which is \nullPtwoVixBfourRel\% of the VIX tail slope itself (\bInrVixNinetyFive{}). For Brent the interval is [\nullPtwoBrentBfourLo, \nullPtwoBrentBfourHi] with B4 and [\nullPtwoBrentBoneLo, \nullPtwoBrentBoneHi] with B1. A buffer one standard deviation higher could thus cut the Brent tail response by up to \nullPtwoBrentBfourBp{} bp, several times the tail slope of \bInrBrentNinetyFive{}. The smallest effects the tests would detect with 80\% power are \nullPtwoVixBfourMdeRel{} (VIX) and \nullPtwoBrentBfourMdeRel{} (Brent) times the corresponding tail slopes. The pre-registered tests can therefore rule out only dampening about as large as the tail response itself. They rule out large dampening of the VIX channel, but they are uninformative about the oil channel, whose tail slope is close to zero.
+
+\begin{table}[!htbp]
+\centering
+\caption{What the P2 and P3 nulls rule out (rupee, $\tau=0.95$)}\label{tab:nulls}
+\fittable{tables/table9_nulls.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Normal 95\% intervals from the bootstrap standard error (the basis of the $p$-values; percentile intervals are similar). MDE (80\%) is $2.8\times$SE, the smallest true coefficient a two-sided 5\% test detects with 80\% power. ``Rules out damp.'' is the size of dampening (negative $\gamma$) beyond which the interval excludes it, in percentage points per one-standard-deviation shock and one-standard-deviation buffer. Tail slope: $b(0.95)$ for the same shock from Table~\ref{tab:p1}. Computed after the review; not pre-registered.
+\end{minipage}
+\end{table}
+
+The one systematic pattern in Table~\ref{tab:inter} is exploratory and, on inspection, unlikely to reflect protection. The dollar-shock interaction is negative at every quantile and for all four buffers (for example \gInrUsdBoneNinetyFive{} with B1 at $\tau=0.95$ and \gInrUsdBoneFifty{} at the median). But the same pattern appears when the buffer is replaced by its value 63 trading days in the \emph{future} (\falUsdBone{} with B1, $p$ \falUsdBoneP{}; \falUsdBfour{} with B4, $p$ \falUsdBfourP{}). A future buffer cannot shield today's rupee, so the dollar interaction most likely captures a slow change in how the rupee responds to the dollar over the sample, which the trending buffer z-scores pick up, not a buffer effect. Two post-hoc checks (Section~\ref{sec:posthoc}) support this reading. The buffer z-scores are strongly correlated with calendar time (\corrTimeBone{} for B1, \corrTimeBfour{} for B4), and once B1 and B4 are detrended in real time, the dollar interaction disappears (\trDtGUsdBone{} with B1, \trDtGUsdBfour{} with B4). The interaction is also roughly the same at the median and in the tail, so it is not tail-specific.
+
+\begin{table}[!htbp]
+\centering
+\caption{Shock $\times$ buffer interactions for INR depreciation, all buffers}\label{tab:inter}
+\fittable{tables/table3_interactions.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Coefficients $\gamma_j(\tau)$ on shock $\times$ lagged buffer z-score from equation~(\ref{eq:inter}); bootstrap standard errors in parentheses. $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$; only the VIX and Brent entries for B1 and B4 at $\tau=0.95$ are pre-registered (P2).
+\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_interactions.pdf}
+\caption{Interaction coefficients $\gamma(\tau)$ for the rupee with headline (B1) and net-of-forward (B4) buffers, 95\% bootstrap intervals. Negative values mean that a larger buffer goes with a smaller response to the shock.}\label{fig:inter}
+\end{figure}
+
+\subsection{Gross versus net-of-forward reserves (RQ3)}
+
+\textbf{The pre-registered test P3 cannot distinguish the net and headline buffers.} The difference $\gamma^{B4}(0.95)-\gamma^{B1}(0.95)$ is \pthreeVix{} for the VIX (bootstrap SE \pthreeVixSe{}, Holm $p$ \pthreeVixHolm{}) and \pthreeBrent{} for Brent (SE \pthreeBrentSe{}, Holm $p$ \pthreeBrentHolm{}). The two buffers' z-scores are highly correlated (\corrBoneBfour{}), so the data contain little independent variation to separate them and P3 is close to uninformative: the smallest difference it would detect with 80\% power is \nullPthreeVixMde{} for the VIX, about the size of the VIX tail slope, and \nullPthreeBrentMde{} for Brent (Table~\ref{tab:nulls}). The result should be read as ``cannot tell them apart'', not as ``the net buffer does no better''. Moreover, the horse-race model with both interactions gives large, offsetting coefficients with wide intervals (Table~\ref{tab:p2p3}). The fit of the B4 model at $\tau=0.95$ is no better than that of the B1 model (pseudo-$R^2$ \rsqInrBfour{} versus \rsqInrBone{}). The exploratory oil-regime model does not change this picture: the triple interactions with the large-oil-shock indicator are imprecise (for B4: \tripBrentBfour{} for Brent, $p$ \tripBrentBfourP{}).
+
+The descriptive evidence on the forward book is nevertheless informative. Over the non-episode days the RBI's net forward position averaged USD \netfwdMeanBase{} bn; in the 2026 episode it averaged USD \netfwdMeanWestasia{} bn, so the net buffer (mean USD \bfourMeanWestasia{} bn) was well below headline reserves (USD \boneMeanWestasia{} bn). In the 2022 episode the sign was the opposite (USD \netfwdMeanFed{} bn). The gap between gross and net reserves is therefore largest exactly in the most recent stress episode, but within our sample we cannot detect a different tail response of the rupee. These figures cover only forwards due within one year. The long-dated swap book, which press reports put at well over half of the RBI's total forward position in 2026 (Section~\ref{sec:data}), is not netted in B4.
+
+\begin{table}[!htbp]
+\centering
+\caption{P2 and P3: buffer interactions at $\tau=0.95$ for INR depreciation (pre-registered)}\label{tab:p2p3}
+\fittable{tables/table4_p2p3.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: $\gamma$ is the coefficient on (shock $\times$ lagged, expanding-window z-scored buffer) in equation~(\ref{eq:inter}); negative = dampening. P3 uses the same bootstrap draws for both models. Holm correction within each family.
+\end{minipage}
+\end{table}
+
+\subsection{Tail connectedness across episodes (RQ4)}
+
+Over the full sample, connectedness is far higher in the tails than at the median: the total connectedness index is \tciFifty\% at $\tau=0.5$ but \tciNinetyFive\% at $\tau=0.95$ and \tciFive\% at $\tau=0.05$, and global shocks account on average for \gitsiNinetyFive\% of the forecast-error variance of the Indian variables at $\tau=0.95$ (\gitsiFive\% at $\tau=0.05$) against \gitsiFifty\% at the median. Because the index is about equally high at both tails, it does not single out stress, and most of the gap is mechanical. With the covariance matrix built from uncentred quantile residuals, as in the pre-registered method, every variable's residuals share a large common offset in the tails. When the residuals are centred \citep{urjasz2026}, the tail indices fall to \tciCNinetyFive\% (TCI) and \gitsiCNinetyFive\% (GITSI) at $\tau=0.95$, much closer to the median values. The levels of the pre-registered tail indices should therefore not be interpreted.
+
+\textbf{The pre-registered test P4 gives weak and fragile support for H4} (Table~\ref{tab:p4}, Figures~\ref{fig:rolling} and \ref{fig:episodes}). Relative to non-episode windows (mean GITSI(0.95) of \pfourBase\%), tail spillovers from global markets to India were higher in the taper tantrum (+\pfourTaperDiff{} points, Holm $p$ \pfourTaperHolm{}), the 2018 sell-off (+\pfourEmergingDiff{}, Holm $p$ \pfourEmergingHolm{}) and the 2026 West Asia/oil episode (+\pfourWestasiaDiff{}, Holm $p$ \pfourWestasiaHolm{}); not different in 2022 (+\pfourFedDiff{}, Holm $p$ \pfourFedHolm{}); and \emph{lower} in the COVID window (\pfourCovidDiff{}, Holm $p$ \pfourCovidHolm{}). All differences are small, about one percentage point on a base of about 60, and several change sign under other specifications (Section~\ref{sec:robust}). The COVID result rests on only nine rolling windows ending inside a ten-week episode, so the 200-day windows are dominated by pre-COVID data; we do not read much into it.
+
+\paragraph{Centred-residual index (post hoc).} Because the uncentred tail index is dominated by a mechanical common component, we also report the episode test on the index built from centred residuals (``Centred diff.'' in Table~\ref{tab:p4}). This version was not pre-registered and is labelled as a post-hoc check, but it is the more telling one. Against a non-episode mean of \rollCentredBase\%, tail spillovers were higher by \rollTaperCentred{} points in the taper tantrum ($p$ \rollTaperCentredP{}) and by \rollWestasiaCentred{} points in the 2026 episode ($p$ \rollWestasiaCentredP{}), and essentially unchanged in 2018 (\rollEmergingCentred{}, $p$ \rollEmergingCentredP{}), 2020 and 2022. On this measure, 2013 and 2026 stand out clearly and the other episodes do not.
+
+The composition of the spillover is more distinctive than its level. In the 2026 episode, Brent's share of the global-to-India tail spillover was \srcWestasiaBrent\% against \srcBaseBrent\% in non-episode windows, while the dollar's share fell to \srcWestasiaUsd\% from \srcBaseUsd\%. In the 2022 episode, by contrast, the VIX share was highest (\srcFedVix\%). This is consistent with the 2026 episode being transmitted relatively more through oil, but the shifts are a few percentage points and are not formally tested. Finally, rolling GITSI(0.95) is lower when the lagged buffer is higher (slope \gitsiOnBfour{} points per standard deviation of B4, HAC $p$ \gitsiOnBfourP{}; \gitsiOnBone{} for B1, $p$ \gitsiOnBoneP{}), an exploratory association that does not reach conventional significance (Figure~\ref{fig:buffergitsi}).
+
+\begin{table}[!htbp]
+\centering
+\caption{P4: Global-to-India Tail Spillover Index (GITSI, $\tau=0.95$) by episode (pre-registered)}\label{tab:p4}
+\fittable{tables/table5_p4.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Rolling quantile VAR(\qvarP), 200-day windows, step 5 days, $H=10$. ``Diff.'' is the episode mean minus the non-episode mean (windows assigned by end date), from OLS on episode dummies with Newey-West errors (40 lags). Holm correction within the family of five tests. ``Centred diff.'' (post hoc, not pre-registered) repeats the test on the index computed with centred quantile residuals; its non-episode mean is in parentheses; stars use raw $p$-values. The last columns split the mean GITSI into the contributions of each global shock.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_rolling_connectedness.pdf}
+\caption{Rolling quantile connectedness (200-day windows, step 5 days). Top: total connectedness. Middle: Global-to-India spillover index. Bottom: tail index computed with centred quantile residuals, against the median index. Shaded: stress episodes.}\label{fig:rolling}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_episodes.pdf}
+\caption{Mean rolling GITSI by episode at the median and in the upper tail (uncentred and centred residuals).}\label{fig:episodes}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig6_buffer_vs_gitsi.pdf}
+\caption{Rolling tail spillover from global markets to India (top) and the expanding-window z-scores of headline and net-of-forward reserves (bottom).}\label{fig:buffergitsi}
+\end{figure}

@@ -1,0 +1,32 @@
+\section{Empirical strategy}\label{sec:method}
+
+\paragraph{Baseline quantile regressions (RQ1).} For each outcome $Y_t$ and quantile $\tau\in\{0.05,\allowbreak 0.10,\allowbreak 0.25,\allowbreak 0.50,\allowbreak 0.75,\allowbreak 0.90,\allowbreak 0.95\}$ we estimate
+\begin{equation}
+Q_\tau(Y_t\mid X_t) = a(\tau) + b(\tau)'G_t + c(\tau)Y_{t-1},
+\label{eq:base}
+\end{equation}
+where $G_t$ holds the four standardised global shocks. Because stress is the upper tail, $b_j(0.95)$ measures how shock $j$ moves the worst 5\% of days and $b_j(0.50)$ the typical day. OLS is reported as a comparator.
+
+\paragraph{Buffer interaction (RQ2).} We add the lagged buffer and its interaction with each shock:
+\begin{equation}
+Q_\tau(Y_t\mid X_t) = a(\tau) + b(\tau)'G_t + \gamma(\tau)'(G_t\times B_{t-1}) + d(\tau)B_{t-1} + c(\tau)Y_{t-1}.
+\label{eq:inter}
+\end{equation}
+A negative $\gamma_j(0.95)$ for the rupee means that, when the buffer is one standard deviation above its own history, a one-standard-deviation shock moves the stress tail by $|\gamma_j|$ percentage points less. Reserves are not randomly assigned; the RBI accumulates and spends them in response to the same shocks we study. We therefore use lagged, publication-dated buffers, a falsification test with the buffer 63 trading days in the \emph{future}, and we interpret $\gamma$ as an association.
+
+\paragraph{Gross versus net (RQ3).} We estimate (\ref{eq:inter}) with B1 and with B4 on the same sample and compare $\gamma(0.95)$ across the two models with the same bootstrap draws; a ``horse race'' with both interactions in one model is descriptive. An exploratory extension adds a triple interaction with an indicator for large oil shocks (Brent change above its 90th percentile).
+
+\paragraph{Quantile connectedness (RQ4).} Without the bond yield the system has six variables: the four global shocks, INR depreciation and equity stress. We estimate a quantile VAR($p$) equation by equation at $\tau\in\{0.05,0.50,0.95\}$ \citep{ando2022}, compute the generalised forecast-error variance decomposition at horizon $H=10$ \citep{pesaran1998,diebold2012}, and normalise rows. With $\tilde\theta_{ij}(\tau)$ the share of variable $i$'s forecast-error variance due to shocks in $j$, the total connectedness index is $\text{TCI}(\tau)=\frac{100}{K}\sum_{i\neq j}\tilde\theta_{ij}(\tau)$ and the Global-to-India Tail Spillover Index is
+\begin{equation}
+\text{GITSI}(\tau)=\frac{100}{|\mathcal I|}\sum_{i\in\mathcal I}\sum_{j\in\mathcal G}\tilde\theta_{ij}(\tau),
+\end{equation}
+the average share of Indian variables' forecast-error variance attributable to global shocks. The lag order ($p=\qvarP$) is chosen once by a quantile Schwarz criterion at the median. Indices are computed on rolling 200-day windows moved forward 5 days at a time. The code is validated in unit tests: at $H=1$ the decomposition matches its closed form, and on simulated Gaussian VAR data the median QVAR reproduces the OLS Diebold-Yilmaz index (we could not run the planned cross-check against the R package, because R was not available).
+
+\paragraph{Inference and pre-registered tests.} Confidence intervals and tests use a moving-block bootstrap \citep{kunsch1989} that resamples rows of $(Y_t, X_t, Y_{t-1})$ in blocks of 15 trading days, with 1,000 replications and a fixed seed; $p$-values are two-sided, from the bootstrap standard error. Episode tests on rolling indices use OLS on episode dummies with Newey-West errors (40 lags, equal to window/step). Before running any regression we committed an analysis plan with four families of primary tests:
+\begin{description}\itemsep0pt
+\item[P1] INR: $b_j(0.95)=b_j(0.50)$ for VIX and Brent (2 tests);
+\item[P2] INR: $\gamma_j(0.95)=0$ for VIX and Brent, with B4 and with B1 (4 tests);
+\item[P3] INR: $\gamma^{B4}_j(0.95)-\gamma^{B1}_j(0.95)=0$ for VIX and Brent (2 tests);
+\item[P4] GITSI(0.95): mean in each of the five episodes equals the non-episode mean (5 tests).
+\end{description}
+We apply the \citet{holm1979} correction within each family and report raw and adjusted $p$-values. Everything else is exploratory.

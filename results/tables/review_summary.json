@@ -1,0 +1,35 @@
+{
+  "dollar_info": {
+    "w_india_min": 2.12,
+    "w_india_max": 3.3520000000000003,
+    "corr": {
+      "broad": {
+        "broad": 1.0,
+        "afe": 0.9213,
+        "exind": 0.9995,
+        "inr": 0.4186
+      },
+      "afe": {
+        "broad": 0.9213,
+        "afe": 1.0,
+        "exind": 0.9237,
+        "inr": 0.2983
+      },
+      "exind": {
+        "broad": 0.9995,
+        "afe": 0.9237,
+        "exind": 1.0,
+        "inr": 0.3904
+      },
+      "inr": {
+        "broad": 0.4186,
+        "afe": 0.2983,
+        "exind": 0.3904,
+        "inr": 1.0
+      }
+    }
+  },
+  "reps": 300,
+  "manual_wss": false,
+  "manual_fwd": false
+}

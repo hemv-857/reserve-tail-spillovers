@@ -1,0 +1,26 @@
+\section{Data appendix}\label{app:data}
+
+\begin{table}[!htbp]
+\centering
+\caption{Variables, sources, definitions and timing}\label{tab:data}
+\fittable{tables/table7_data.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: ``Last obs.\ dated $<t$'' means the series enters Indian trading day $t$ with its last value dated strictly before $t$ (US close is after the Indian close). Buffers enter with their publication lag and are z-scored on an expanding window using data up to $t-1$. Retrieval dates and file hashes are in \texttt{data/MANIFEST.csv}.
+\end{minipage}
+\end{table}
+
+\section{Additional results}\label{app:extra}
+
+\begin{table}[!htbp]
+\centering
+\caption{Rolling-connectedness robustness: difference in mean GITSI($\tau$=0.95) between each episode and non-episode windows}\label{tab:rollrob}
+\fittable{tables/table6b_rolling_robustness.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Newey-West standard errors with lag length equal to window/step. $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$.
+\end{minipage}
+\end{table}
+
+\section{Reproducibility statement}
+All code, configuration and the pre-registered analysis plan are in the accompanying repository. One command (\texttt{python run\_all.py}) runs the unit tests, downloads the data, rebuilds every table, figure and in-text number, and compiles this paper. Random numbers use a single seed set in \texttt{config/config.yaml}; package versions are pinned. Data come from FRED, Yahoo Finance, the IMF (IRFCL, IMTS) and the World Bank (QEDS); retrieval times and SHA-256 hashes are logged.

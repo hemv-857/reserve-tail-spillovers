@@ -1,0 +1,14 @@
+name,file,source,retrieved_utc,sha256,rows,schema,note
+brent,data/raw/auto/brent.csv,fred:DCOILBRENTEU,2026-12-16 05:00:39,f885d9240ae8be06bc41c60698c3213a6a514f1e35ec78b602fa8762253646da,5037,"date,value,source,source_id",2007-01-02 to 2026-12-08
+fed_broad_weights_india,data/raw/auto/fed_broad_weights_india.csv,Federal Reserve H.10 broad index weights,2026-12-16 05:00:43,235ce45e78c19c2aba15120607673e20cdf7ddd4d6499e22931142f97425a4c1,21,"year,india_weight_pct",2006 to 2026
+imports_monthly,data/raw/auto/imports_monthly.csv,IMF IMTS API (IND.MG_CIF_USD.G001.M),2026-12-16 05:01:00,7030a5b0b0b74e0f4c1da1853bd1d7264538ee486547d434858f7189a4018358,794,"month,imports_usd_bn",1960-01-31 to 2026-08-31
+india_vix,data/raw/auto/india_vix.csv,yahoo:^INDIAVIX,2026-12-16 05:00:42,9d0db8966ee92eaa7ad20e78fb476e876f02e9f98f8046a50136dc6efa463975,4601,"date,value,source,source_id",2008-03-03 to 2026-12-14
+inr,data/raw/auto/inr.csv,fred:DEXINUS,2026-12-16 05:00:39,58c2c7219667f474d6f5cb8c2c5dab3134358f86e9da97154c7a159fc5e70004,4995,"date,value,source,source_id",2007-01-02 to 2026-12-11
+inr_yahoo,data/raw/auto/inr_yahoo.csv,yahoo:INR=X,2026-12-16 05:00:40,45a7363de93747c548626bb3aeb41c1632eb0ae58f3f5f57bd811f936c18c9ad,5173,"date,value,source,source_id",2007-01-01 to 2026-12-15
+irfcl_india,data/raw/auto/irfcl_india.csv,"IMF IRFCL API (IRFCLDT1_IRFCL65_USD,IRFCLDT2_IRFCL1T_SHP_USD,IRFCLDT2_IRFCL1T_IN_LP_USD)",2026-12-16 05:00:57,e6d09813c1af5ff9e0add317381a520436b4ef0c39b20502f075c95792f597c4,229,"month_end,reserves_usd_bn,fwd_short_usd_bn,fwd_long_usd_bn",2007-10-31 to 2026-10-31
+nifty,data/raw/auto/nifty.csv,yahoo:^NSEI,2026-12-16 05:00:41,d3075d8e4e5fa5284af33429fb354a12547c13e1012c0aeb169a641863bd0334,4720,"date,value,source,source_id",2007-09-17 to 2026-12-14
+short_term_ext_debt,data/raw/auto/short_term_ext_debt.csv,"World Bank QEDS SDDS API (DT.DOD.DSTC.CD.US, IND)",2026-12-16 05:01:01,b7f04b94a5d0ece6f67381f0dce3b230926dafd5972d11cd6b9904c2d223e450,82,"quarter_end,std_usd_bn",2006-03-31 to 2026-06-30
+us10y,data/raw/auto/us10y.csv,fred:DGS10,2026-12-16 05:00:34,9fab484062bad3f28ee839d104e82f9a1eddcd60b724bca7fda9e2daa196d573,4991,"date,value,source,source_id",2007-01-02 to 2026-12-14
+usd,data/raw/auto/usd.csv,fred:DTWEXBGS,2026-12-16 05:00:35,7cb0ab87a65c5aa3946013cf5347ca34349cba8c032eee009ef7bfdff4dc9c54,4990,"date,value,source,source_id",2007-01-01 to 2026-12-11
+usd_afe,data/raw/auto/usd_afe.csv,fred:DTWEXAFEGS,2026-12-16 05:00:37,348195e4673cc5431ca0e2075b8032215ad825c9c7cbdaebf04e238053b336e9,4990,"date,value,source,source_id",2007-01-01 to 2026-12-11
+vix,data/raw/auto/vix.csv,fred:VIXCLS,2026-12-16 05:00:32,00f5dbbc5387bfea3495930a90d4460880bde7e4f819aa8392ec9b910bf9fcfd,5053,"date,value,source,source_id",2007-01-03 to 2026-12-14

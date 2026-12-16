@@ -1,0 +1,208 @@
+# Central configuration. No magic numbers in code: everything tunable lives here.
+project: reserve-tail-spillovers
+seed: 20261203
+
+sample:
+  start: "2010-01-01"          # first Indian trading day used in estimation (first change is 2010-01-05)
+  end: "2026-12-09"            # last day with no forward-filled global series (FRED Brent ends 8 Dec; refreshed 16 Dec 2026)
+  buffer_history_start: "2007-01-01"  # buffers built from here so the expanding z-score has a burn-in
+
+paths:
+  raw_auto: data/raw/auto
+  raw_manual: data/raw/manual
+  synthetic: data/synthetic
+  interim: data/interim
+  processed: data/processed
+  manifest: data/MANIFEST.csv
+  tables: results/tables
+  figures: results/figures
+  logs: results/logs
+  cache: results/cache
+  paper_tables: paper/tables
+  paper_figures: paper/figures
+
+# ---------------------------------------------------------------------------
+# Data sources. For each series we try sources in order; every attempt is logged.
+# timing: the clock at which the daily observation is fixed
+#   us_close     ~20:00-21:00 UTC on its date  -> usable in India only on the NEXT Indian day
+#   london_close ~23:00 UTC on its date        -> usable in India only on the NEXT Indian day
+#   india_close  ~10:00 UTC on its date        -> usable on the same Indian day
+# ---------------------------------------------------------------------------
+series:
+  vix:
+    timing: us_close
+    sources:
+      - {type: fred, id: VIXCLS}
+      - {type: yahoo, id: "^VIX"}
+  us10y:
+    timing: us_close
+    sources:
+      - {type: fred, id: DGS10}
+      - {type: yahoo, id: "^TNX"}
+  usd:
+    timing: us_close
+    sources:
+      - {type: fred, id: DTWEXBGS}
+      - {type: yahoo, id: "DX-Y.NYB"}
+  usd_afe:                         # review check: Fed AFE dollar index (excludes India; DTWEXBGS includes INR)
+    timing: us_close
+    sources:
+      - {type: fred, id: DTWEXAFEGS}
+  brent:
+    timing: us_close
+    sources:
+      - {type: fred, id: DCOILBRENTEU}
+      - {type: yahoo, id: "BZ=F"}
+  inr:
+    timing: us_close               # FRED DEXINUS = H.10 New York noon buying rate (~17:00 UTC)
+    manual_file: inr_reference_rate.csv
+    manual_timing: india_close     # FBIL/RBI reference rate is fixed ~13:30 IST
+    sources:
+      - {type: fred, id: DEXINUS}
+      - {type: yahoo, id: "INR=X"}   # London-day bars; same "strictly before" timing class
+  inr_yahoo:                       # robustness only: alternative INR source with London-day bars
+    timing: london_close
+    sources:
+      - {type: yahoo, id: "INR=X"}
+  nifty:
+    timing: india_close
+    manual_file: nifty50.csv
+    sources:
+      - {type: yahoo, id: "^NSEI"}
+  india_vix:
+    timing: india_close
+    manual_file: india_vix.csv
+    sources:
+      - {type: yahoo, id: "^INDIAVIX"}
+  india10y:
+    timing: india_close
+    manual_file: india_10y_yield.csv   # no automated daily source reachable; see DECISIONS.md D3
+    sources: []
+
+# Monthly / quarterly buffer inputs (official statistics via public APIs)
+buffers_sources:
+  irfcl:   # IMF Data Template on International Reserves and Foreign Currency Liquidity (reported by RBI)
+    url: "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IRFCL/IND...M"
+    reserves_item: IRFCLDT1_IRFCL65_USD          # I.A Official reserve assets (total)
+    fwd_short_item: IRFCLDT2_IRFCL1T_SHP_USD     # II.2 forwards/futures vs domestic currency: short positions (reported negative)
+    fwd_long_item: IRFCLDT2_IRFCL1T_IN_LP_USD    # II.2 forwards/futures vs domestic currency: long positions
+    publication_lag_days: 35                      # conservative: month-end + 35 days
+  imts:
+    url: "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/IND.MG_CIF_USD.G001.M"
+    publication_lag_days: 60
+  qeds:
+    url: "https://api.worldbank.org/v2/country/IND/indicator/DT.DOD.DSTC.CD.US?source=22&format=json&per_page=500"
+    publication_lag_days: 100                     # quarter-end + 100 days
+  weekly_reserves_manual: rbi_reserves_weekly.csv # optional override for B1 (RBI WSS)
+  weekly_reserves_publication_lag_days: 7
+
+# ---------------------------------------------------------------------------
+# Variable construction
+# ---------------------------------------------------------------------------
+global_shocks: [vix, us10y, usd, brent]
+global_labels: {vix: "VIX", us10y: "US 10Y", usd: "Dollar", brent: "Brent"}
+outcomes: [inr, gsec, nifty]       # stress-signed; gsec dropped automatically if india10y unavailable
+outcome_labels: {inr: "INR depreciation", gsec: "G-sec 10Y yield change", nifty: "Nifty stress (-return)"}
+transform:
+  vix: diff            # points
+  us10y: diff_bp       # basis points
+  usd: logdiff_pct     # percent
+  usd_afe: logdiff_pct # percent
+  brent: logdiff_pct   # percent
+  inr: logdiff_pct     # percent, positive = depreciation
+  inr_yahoo: logdiff_pct
+  india10y: diff_bp    # basis points
+  nifty: neg_logdiff_pct   # percent, positive = loss (stress)
+  india_vix: diff
+standardise_global: true   # global shocks scaled by full-sample sd -> coefficients are "per 1 sd shock"
+winsor_raw_changes: null   # no winsorisation in the main specification
+max_ffill_days: 5          # max days a level may be carried forward before it is treated as missing
+
+buffers:
+  names: [B1, B2, B3, B4]
+  labels: {B1: "Headline reserves", B2: "Import cover", B3: "Reserves / ST debt", B4: "Net-of-forward reserves"}
+  zscore_min_periods: 500  # trading days of history before an expanding z-score is defined
+  imports_trailing_months: 12
+  falsification_lead_days: 63
+
+# ---------------------------------------------------------------------------
+# Models
+# ---------------------------------------------------------------------------
+quantiles: [0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95]
+tail_tau: 0.95
+median_tau: 0.50
+controls: [lag_y]          # baseline controls; India VIX added in robustness
+qr:
+  max_iter: 5000
+  p_tol: 1.0e-6
+bootstrap:
+  reps: 1000
+  reps_robustness: 300
+  block_length: 15
+  block_lengths_sensitivity: [10, 20]
+  n_jobs: -1
+
+qvar:
+  system: [vix, us10y, usd, brent, inr, gsec, nifty]
+  global: [vix, us10y, usd, brent]
+  india: [inr, gsec, nifty]
+  taus: [0.05, 0.50, 0.95]
+  lag_candidates: [1, 2]
+  horizon: 10
+  window: 200
+  step: 5
+  windows_sensitivity: [150, 250]
+  step_sensitivity: 2
+  hac_lags: 40             # = window / step, for overlapping-window HAC inference
+
+oil_regime_quantile: 0.90
+
+# Journal version (ASMBI): offset term in uncentred quantile connectedness (src/analysis/centring.py, DECISIONS D25)
+centring:
+  taus_application: [0.05, 0.50, 0.95]
+  sim:
+    k_global: 4
+    k_india: 2
+    dists: [gauss, t]
+    t_df: 4
+    strengths: [0.0, 0.25, 0.5, 0.75]
+    persistence: 0.1
+    lag_load: 0.3
+    T: [200, 1000]
+    taus: [0.50, 0.90, 0.95]
+    reps: 200
+
+episodes:
+  taper_2013: {label: "Taper tantrum", start: "2013-05-22", end: "2013-09-30"}
+  em_2018: {label: "EM sell-off 2018", start: "2018-04-01", end: "2018-12-31"}
+  covid_2020: {label: "COVID shock", start: "2020-02-20", end: "2020-04-30"}
+  fed_2022: {label: "Fed tightening / Russia-Ukraine", start: "2022-02-24", end: "2022-10-31"}
+  westasia_2026: {label: "West Asia / oil shock", start: "2026-02-28", end: "latest"}
+
+# Fed H.10 broad-index currency weights (percent, by year); used to strip INR's own share from DTWEXBGS
+fed_weights:
+  url: "https://www.federalreserve.gov/releases/h10/weights/default.htm"
+  file: fed_broad_weights_india.csv
+
+review_checks:
+  detrend_window_days: 252   # detrended buffer = log level minus its trailing one-year mean (real time)
+  mde_power_z: 2.80          # 1.96 + 0.84: effect detectable with 80% power at 5% (two-sided)
+  # Press benchmarks used only to reconcile the IRFCL template (not used in estimation). Check against the RBI
+  # Weekly Statistical Supplement / Bulletin and drop the files into data/raw/manual/ to replace them.
+  press_benchmarks:
+    wss_peak_usd_bn: 785.7        # week ended 4 Sep 2026 (RBI WSS via press, e.g. Business Today 11 Sep 2026)
+    wss_peak_week: "4 September 2026"
+    wss_prev_week_usd_bn: 740.8   # week ended 28 Aug 2026
+    fwd_total_net_short_usd_bn: 239   # all maturities, September 2026 (PTI, November 2026)
+    fwd_upto1y_usd_bn: 40
+    fwd_1to3y_usd_bn: 56
+    fwd_3to5y_usd_bn: 143
+
+robustness:
+  covid_exclude: {start: "2020-02-20", end: "2020-04-30"}
+  it_break: "2016-08-05"   # Gazette notification of the 4% +/-2% CPI target (see DECISIONS D11)
+  alt_quantiles: [0.90, 0.99]
+
+synthetic:
+  n_days: 4300
+  start: "2009-06-01"

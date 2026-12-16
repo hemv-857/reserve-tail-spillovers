@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,threeparttable,graphicx,caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\setstretch{1.12}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\input{tables/macros.tex}
+\usepackage{adjustbox}
+\usepackage[section]{placeins}
+\newcommand{\fittable}[1]{{\setlength{\tabcolsep}{3.5pt}\adjustbox{max width=\textwidth}{\input{#1}}}}
+
+\title{Do Bigger Reserves Shield India in the Tails? Quantile Evidence on Global-Shock Spillovers to the Rupee and Equities (2010--2026)}
+\author{[Author name and affiliation]}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantile regression; quantile connectedness; foreign-exchange reserves; forward book; tail risk; India.\\
+\noindent\textbf{JEL:} F31, F32, G15, C21, C32.
+
+\input{sections/intro.tex}
+\input{sections/literature.tex}
+\input{sections/background.tex}
+\input{sections/data.tex}
+\input{sections/method.tex}
+\input{sections/results.tex}
+\input{sections/robustness.tex}
+\input{sections/discussion.tex}
+\input{sections/conclusion.tex}
+
+\clearpage
+\appendix
+\input{sections/appendix.tex}
+
+\clearpage
+\bibliographystyle{apalike}
+\bibliography{refs}
+
+\end{document}

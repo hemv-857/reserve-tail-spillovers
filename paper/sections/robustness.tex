@@ -1,0 +1,51 @@
+\section{Robustness}\label{sec:robust}
+
+Table~\ref{tab:robust} reports the key rupee statistics under each check (300 bootstrap replications each); Table~\ref{tab:rollrob} in the appendix does the same for the episode tests on rolling connectedness. We flag every case in which a check would change a primary conclusion.
+
+\paragraph{P1 (tail amplification) is robust.} The tail-minus-median difference for the VIX stays small and insignificant at weekly frequency, with same-day alignment, without the COVID window, without 2026, before and after the 2016 inflation-targeting framework, with an India VIX control, with alternative block lengths and with the London-close rupee series. For Brent, two checks lean the other way, but neither changes the conclusion: with the London-close rupee series the difference is \robYahoodBrent{} (raw $p$ \robYahoodBrentP{}), and at weekly frequency it is negative (\robWeeklydBrent{}, $p$ \robWeeklydBrentP{}). At $\tau=0.90$ and $\tau=0.99$ the VIX differences are \robNinetydVix{} and \robNinetyninedVix{}, both insignificant.
+
+\paragraph{P2 and P3 (buffer dampening; net versus gross): one check comes close to overturning P2 for Brent.} The Brent-by-buffer interaction at $\tau=0.95$ is negative in almost every specification. With same-day alignment it is significant at conventional levels on a raw basis (\robSamedaygBrentBfour{} with B4, $p$ \robSamedaygBrentBfourP{}; \robSamedaygBrentBone{} with B1, $p$ \robSamedaygBrentBoneP{}), and with the London-close rupee series it is \robYahoogBrentBfour{} for B4 ($p$ \robYahoogBrentBfourP{}). We read this as weak, suggestive evidence that a higher buffer goes with a slightly smaller tail response of the rupee to oil shocks, not as a robust finding, for three reasons: it is not significant in the pre-registered specification after Holm correction, it is about as large for headline as for net reserves (so it does not support H3), and a similar coefficient appears with the \emph{future} buffer (\robFutgBrentBfour{} with B4, $p$ \robFutgBrentBfourP{}). The VIX interaction never turns significantly negative; before the 2016 framework it is significantly \emph{positive} (\robPreitgVixBfour{} with B4, $p$ \robPreitgVixBfourP{}), the opposite of dampening.
+
+When the four shocks are replaced by their first principal component, the component (which loads positively on the VIX and the dollar and negatively on the US yield and Brent, i.e.\ a ``risk-off'' factor) shows significant tail amplification (\robPconedPc{}, $p$ \robPconedPcP{}) and a negative interaction with both buffers (\robPconegBfour{} with B4, $p$ \robPconegBfourP{}; \robPconegBone{} with B1, $p$ \robPconegBoneP{}). Because the factor is dominated by the dollar and VIX, this mirrors the dollar pattern of Section~\ref{sec:results}, which the falsification test suggests reflects slow-moving changes rather than buffer protection. It also gives no advantage to the net buffer.
+
+\paragraph{P4 (episodes) is sensitive to specification.} The 2026 increase in tail spillovers survives alternative window lengths and steps but disappears with a VAR(2) (\rollWestasiaLag{} points, $p$ \rollWestasiaLagP{}), and with centred quantile residuals it becomes much larger (\rollWestasiaCentred{} points, $p$ \rollWestasiaCentredP{}). The taper-tantrum increase is the most robust (positive and significant in every specification). The 2018 increase disappears with centred residuals (\rollEmergingCentred{}, $p$ \rollEmergingCentredP{}), and the COVID decrease turns into an insignificant increase. The 2022 difference turns significantly negative with a VAR(2) and positive with 250-day windows. Our reading is that only the 2013 increase is robust in sign and significance; the 2026 increase holds in five of six specifications and is largest on the centred-residual index; the evidence for the other episodes depends on modelling choices.
+
+\paragraph{Checks not run.} We could not test total-return equity data or a peer-country panel (Table~\ref{tab:robust}).
+
+\subsection{Post-hoc checks added after review}\label{sec:posthoc}
+
+The checks in this subsection were added after an external review and were not in the analysis plan. They use 300 bootstrap replications.
+
+\paragraph{A dollar index without the rupee.} The broad dollar index includes the rupee, and it is computed from the same New York noon rates as DEXINUS, so part of the rupee--dollar slope is mechanical. Table~\ref{tab:dollar} replaces it in two ways. With the advanced-foreign-economies index (DTWEXAFEGS), which excludes India and all other emerging-market currencies, the rupee's correlation with the dollar falls from \corrInrBroad{} to \corrInrAfe{}. The tail slope falls from \revBroadTail{} to \revAfeTail{}, about \revAfeShrink\% lower, but the tail-minus-median difference remains (\revAfeDiff{}, 95\% CI [\revAfeDiffLo, \revAfeDiffHi], $p$ \revAfeDiffP{}). Removing only the rupee's own weight from the broad index changes the tail slope by about \revExindShrink\%. Most of the drop with the AFE index therefore reflects co-movement among emerging-market currencies, not the rupee's own weight. With the AFE index the pre-registered VIX and Brent results do not change (tail-minus-median differences \revAfeVixDiff{} and \revAfeBrentDiff{}, $p$ \revAfeVixDiffP{} and \revAfeBrentDiffP{}). The negative Brent-by-buffer interaction disappears (\revAfeGBrentBfour{} with B4). Because all these series are observed at the same time of day, we describe the dollar results as co-movement throughout; they do not show transmission from the dollar to the rupee.
+
+\paragraph{Trending buffers.} Table~\ref{tab:trend} shows that the buffer z-scores largely track calendar time. Their correlation with a linear time trend is \corrTimeBone{} (B1), \corrTimeBtwo{} (B2), \corrTimeBthree{} (B3) and \corrTimeBfour{} (B4). Contrary to what one might expect, the ratio buffers are not cleaner here: B3 trends the most, and the dollar interaction appears with \emph{future} B2 and B3 as well (\trFalUsdBtwo{}, $p$ \trFalUsdBtwoP{}; \trFalUsdBthree{}, $p$ \trFalUsdBthreeP{}). We therefore detrend B1 and B4 in real time, as the log level minus its trailing one-year mean of published values, z-scored on an expanding window. Their correlation with time falls to \corrTimeDtBone{} and \corrTimeDtBfour{}. With detrended buffers, the dollar interaction vanishes (\trDtGUsdBone{} with B1, $p$ \trDtGUsdBoneP{}; \trDtGUsdBfour{} with B4, $p$ \trDtGUsdBfourP{}), and so does the negative Brent interaction (\trDtGBrentBone{} and \trDtGBrentBfour{}). The VIX interaction stays positive and insignificant. Detrended buffers capture whether reserves are high relative to their recent path, a different question from whether they are high relative to their history, but neither version shows tail dampening. A peer-country panel would be the stronger test, as it would separate buffer size from calendar time.
+
+\begin{table}[!htbp]
+\centering
+\caption{Post hoc: the rupee--dollar co-movement with dollar indexes that exclude the rupee}\label{tab:dollar}
+\fittable{tables/table8_dollar.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Baseline quantile regression (equation~\ref{eq:base}) with the dollar shock replaced as indicated, standardised to unit variance. ``Broad index, INR share removed'' subtracts the rupee's Federal Reserve weight (by year) times INR depreciation from the broad index change. Interaction columns: $\gamma(0.95)$ on dollar $\times$ lagged buffer, or the buffer 63 trading days ahead (placebo). 300 block-bootstrap replications; $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Post hoc: trending buffers. Correlation with time and interactions with lagged and future buffers (INR, $\tau=0.95$)}\label{tab:trend}
+\fittable{tables/table10_trend.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: ``Corr.\ with time'': correlation of the daily buffer z-score with a linear trend. Detrended: log buffer minus its trailing 252-day mean (published values only), then expanding-window z-score. Level-B1/B4 rows repeat Table~\ref{tab:inter} and the falsification test; other rows use 300 replications. $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$.
+\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Robustness: key rupee statistics across specifications}\label{tab:robust}
+\fittable{tables/table6_robustness.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: $\Delta b$ = $b(\tau_{\text{tail}})-b(0.50)$; $\gamma$ = shock $\times$ lagged buffer interaction at the tail quantile ($\tau=0.95$ unless the row says otherwise). Row 7 uses the first principal component of the four shocks in place of the VIX column. Row 11 interacts the shocks with the buffer 63 trading days ahead (a placebo). 300 block-bootstrap replications; $^{*}$, $^{**}$, $^{***}$: raw $p<0.10$, $0.05$, $0.01$ (no multiple-testing adjustment).
+\end{minipage}
+\end{table}

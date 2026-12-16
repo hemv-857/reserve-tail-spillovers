@@ -1,0 +1,21 @@
+\scriptsize
+\begin{tabular}{llrrrrl}
+\toprule
+Test & Shock & Estimate & Boot.\ SE & $p$ & $p_{\text{Holm}}$ & Verdict \\
+\midrule
+\multicolumn{7}{l}{\emph{P2: $\gamma(0.95)$ for INR (H0: $\gamma=0$; family of 4)}} \\
+\quad B4 & VIX & 0.010 & 0.016 & 0.534 & 0.781 & no reliable dampening \\
+\quad B4 & Brent & $-$0.037 & 0.021 & 0.075 & 0.298 & no reliable dampening \\
+\quad B1 & VIX & 0.016 & 0.018 & 0.391 & 0.781 & no reliable dampening \\
+\quad B1 & Brent & $-$0.038 & 0.022 & 0.083 & 0.298 & no reliable dampening \\
+\multicolumn{7}{l}{\emph{P3: $\gamma_{B4}(0.95)-\gamma_{B1}(0.95)$ (family of 2)}} \\
+\quad B4 $-$ B1 & VIX & $-$0.006 & 0.009 & 0.540 & 1.000 & no reliable difference \\
+\quad B4 $-$ B1 & Brent & 0.001 & 0.012 & 0.934 & 1.000 & no reliable difference \\
+\midrule
+\multicolumn{7}{l}{\emph{Horse race (descriptive): both interactions in one model, $\tau=0.95$}} \\
+\quad VIX $\times$ B1 & & $-$0.084 & 0.073 & 0.248 & & \\
+\quad VIX $\times$ B4 & & 0.088 & 0.061 & 0.147 & & \\
+\quad Brent $\times$ B1 & & $-$0.114 & 0.087 & 0.193 & & \\
+\quad Brent $\times$ B4 & & 0.065 & 0.074 & 0.380 & & \\
+\bottomrule
+\end{tabular}

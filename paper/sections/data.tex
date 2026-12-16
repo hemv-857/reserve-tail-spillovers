@@ -1,0 +1,36 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Sample and sources.} The unit of observation is an Indian trading day (a day with a Nifty 50 close). The estimation sample runs from \sampleStart{} to \sampleEnd{} (\nObs{} days). Global shocks come from FRED: the VIX (VIXCLS), the 10-year Treasury yield (DGS10), the nominal broad dollar index (DTWEXBGS) and Brent crude (DCOILBRENTEU). The broad dollar index includes the rupee itself, with a Federal Reserve weight that rises from \wIndiaMin\% in 2010 to \wIndiaMax\% in 2024--2026, and, like the rupee series, it is built from New York noon rates. Part of the rupee--dollar relationship is therefore mechanical, same-time co-movement. Section~\ref{sec:posthoc} repeats the dollar results with the Fed's advanced-foreign-economies index (DTWEXAFEGS), which excludes India. The rupee is the H.10 New York noon rate (DEXINUS), used because the FBIL reference rate was not available to us; the Nifty 50 price index and India VIX are from NSE via Yahoo Finance. We could not obtain a daily 10-year government bond yield from an automated source, so the bond outcome is not included (the code adds it automatically if the file is supplied). Table~\ref{tab:data} lists every variable, its source and its timing; \texttt{data/MANIFEST.csv} records retrieval times and file hashes.
+
+\paragraph{Sign conventions.} Stress is always the upper tail. INR depreciation is $100\times\Delta\log(\text{INR per USD})$, positive when the rupee weakens; equity stress is minus the Nifty log return in percent. Adverse global shocks are a rise in the VIX (points), in the US 10-year yield (bp), in the dollar index (\% log change) and in Brent (\% log change). Each global shock is divided by its full-sample standard deviation, so every slope reads as ``percentage points of the Indian outcome per one-standard-deviation shock''. The standard deviations are \sdVix{} VIX points, \sdUsten{} bp, \sdUsd{}\% and \sdBrent{}\%.
+
+\paragraph{Timing.} India closes around 10:00 UTC, before New York opens, so a US move on date $d$ can only reach Indian prices on the next Indian trading day. For each Indian day $t$, every US-close series takes its last value dated strictly before $t$; changes are taken between consecutive Indian trading days, so moves over weekends and holidays cumulate. DEXINUS is fixed at New York noon, after the Indian close, and follows the same rule; it is therefore roughly synchronous with the global shocks and about 14 hours behind the Nifty close. We check same-day alignment, an alternative rupee series with London-close timing, and weekly data in the robustness section.
+
+\paragraph{Reserve buffers.} All buffers come from official statistics through public APIs and enter with their publication lag:
+\begin{itemize}\itemsep0pt
+\item B1, headline reserves: IRFCL official reserve assets (USD bn), known 35 days after month-end;
+\item B2, import cover: B1 divided by trailing 12-month average monthly imports (IMF IMTS, known 60 days after month-end);
+\item B3, B1 divided by short-term external debt (original maturity; QEDS, known 100 days after quarter-end);
+\item B4, net-of-forward reserves: B1 plus the RBI's net forward position (IRFCL Section II.2 short plus long positions; negative when the RBI is net short dollars forward). Section II of the template covers predetermined drains due within one year, so B4 nets only the short-dated part of the forward book.
+\end{itemize}
+On day $t$ each buffer equals the latest value published before $t$. It is then standardised with an expanding-window z-score whose mean and standard deviation use only data up to $t-1$, so no future information enters. Figure~\ref{fig:levels} plots the rupee and the two main buffers. Because B1 and B4 trend upward in dollars, their z-scores rise over time; the correlation between the two z-scores is \corrBoneBfour{}.
+
+\paragraph{Reconciling the reserve figures.} The template figures differ from those quoted in the press for two reasons. First, reserves: IRFCL reports month-end stocks, while the RBI's Weekly Statistical Supplement (WSS) reports Friday stocks. The template's month-end peak of USD \irfclResMax{} bn (\irfclResMaxDate{}) lies between the WSS figures of about USD \pressWssPrev{} bn for the week ended 28 August and USD \pressWssPeak{} bn for the week ended \pressWssPeakWeek{}, which followed a record weekly inflow. The gap is a matter of timing, not definition. Second, the forward book. Press reports for September 2026 put the RBI's net short forward position at about USD \pressFwdTotal{} bn, of which about USD \pressFwdShort{} bn matures within one year, USD \pressFwdMid{} bn in one to three years and USD \pressFwdLong{} bn in three to five years. The template's net position for September 2026 is USD \irfclNetSep{} bn short, which matches the within-one-year part. B4 therefore measures reserves net of \emph{short-dated} forward commitments only; the long-dated swap book is not netted. The press figures are recorded in \texttt{config/config.yaml} and are not used in estimation. When the WSS and RBI Bulletin series are placed in \texttt{data/raw/manual/}, the pipeline uses them and writes a month-by-month comparison to \texttt{results/tables/review\_reserves\_reconcile.csv}.
+
+Table~\ref{tab:summary} reports summary statistics. All series are fat-tailed. The four global shocks are only weakly correlated (largest absolute correlation \maxCorrGlobal{}; largest variance inflation factor \vifMax{}), so collinearity is not a concern; the first principal component of the four shocks explains \pcShare\% of their variance and is used in a robustness check.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_levels.pdf}
+\caption{The rupee and the reserve buffers. Top: INR per USD (DEXINUS). Bottom: headline reserves (B1) and reserves net of the RBI's forward position (B4), as known on each day given publication lags. Shaded: the five pre-defined stress episodes.}\label{fig:levels}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary statistics, daily, \sampleStart{}--\sampleEnd{}}\label{tab:summary}
+\fittable{tables/table1_summary.tex}
+\par\smallskip
+\begin{minipage}{0.95\textwidth}\scriptsize
+Notes: Outcomes in percent (stress-signed); global shocks in raw units before standardisation. Lower panel: correlations.
+\end{minipage}
+\end{table}
