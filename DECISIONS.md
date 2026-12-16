@@ -155,4 +155,4 @@ ConnectednessApproach R package computes Sigma(tau) as t(Res)%*%Res/nrow(Res) wi
 episode effect is robust (positive and Holm-significant in 5 of 5 specifications); 2013 holds in 4 of 5 and
 vanishes with 250-day windows; the other episodes change sign with a VAR(2). The text reports this.
 Build: `make journal` (or `python run_all.py centring figures --offline`, then
-`python -m src.paper_numbers_journal`, then compile `paper_journal/main.tex` and `supplement.tex` with `-jobname` so the PDFs are `Varshney_2026_Spurious_Tail_Spillovers.pdf` and `Varshney_2026_Spurious_Tail_Spillovers_Supplement.pdf`; `make journal` does this).
+`python -m src.paper_numbers_journal`, then compile `paper_journal/main.tex` and `supplement.tex` with `-jobname` so the PDFs are `Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` and `Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`; `make journal` does this).

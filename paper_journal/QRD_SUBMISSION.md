@@ -4,7 +4,7 @@ Form: https://qrdconference.com/paper-submit.php. Deadline 20 December 2026.
 
 **Title:** Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets
 
-**Manuscript:** `paper_journal/Varshney_2026_Spurious_Tail_Spillovers.pdf` (16 pages). Supporting Information: `paper_journal/Varshney_2026_Spurious_Tail_Spillovers_Supplement.pdf`
+**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (16 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
 (if the form takes only one PDF, merge the two files).
 
 **Abstract (245 words; limit 300):**
@@ -33,18 +33,20 @@ Yahoo's terms (not redistributed; the code downloads it).
 
 **Generative-AI disclosure:**
 
-I used Claude (Anthropic), a generative AI assistant, throughout this project. It helped me search for and
+We used Claude (Anthropic), a generative AI assistant, throughout this project. It helped us search for and
 check the related literature, pull the relevant findings and details out of those papers, and identify and
 locate the public data sources the study needed (FRED, IMF IRFCL and IMTS, World Bank QEDS, NSE index data).
-It also wrote and ran most of the analysis code under my direction, derived and checked the closed-form
-results with unit tests, and drafted and edited the manuscript text. I chose the research question and the
+It also wrote and ran most of the analysis code under our direction, derived and checked the closed-form
+results with unit tests, and drafted and edited the manuscript text. We chose the research question and the
 methods, reviewed every result, checked each reference against its source, and take full responsibility for
 the content. All numbers in the paper are produced by the code in the repository, so every result can be
 reproduced.
 
 **Funding:** None (no specific grant).
 
-**Still to fill in before submitting:** author name, affiliation, email, ORCID and Zenodo DOI
+**Authors:** Hemang Varshney and Nishant Sharma (enter both on the form; choose the presenting author).
+
+**Still to fill in before submitting:** both authors' affiliations, emails and ORCIDs, the corresponding author, and the Zenodo DOI
 (title page, data availability statement and reference 16 of `main.tex`).
 
 ## Data release plan (for the data availability statement)

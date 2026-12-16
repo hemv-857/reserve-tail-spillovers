@@ -1,6 +1,6 @@
 # Do Bigger Reserves Shield India in the Tails? Quantile Evidence on Global-Shock Spillovers to the Rupee and Equities (2010–2026)
 
-*Extended abstract. [Author name and affiliation]. December 2026.*
+*Extended abstract. Hemang Varshney and Nishant Sharma [affiliations]. December 2026.*
 
 **Question.** India held close to record foreign-exchange reserves in 2026 (official reserve assets reached a month-end peak of USD 751.8 bn in August 2026 in the IMF template; the RBI's weekly series peaked at about USD 785.7 bn in early September), yet the rupee fell to a record 96.82 per dollar on 20 May 2026. Over the same months, the RBI's net forward position due within one year (IMF reserves template) averaged USD −38.8 bn, against +4.5 bn on non-episode days; press reports put the whole book, including long-dated swaps, at about USD 239 bn in September 2026. We ask two questions. Do larger reserve buffers weaken the transmission of global shocks to Indian markets on the worst days, not just on average? And is the buffer net of the forward book a better measure than the headline figure?
 
