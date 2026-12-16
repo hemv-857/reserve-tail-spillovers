@@ -156,3 +156,20 @@ episode effect is robust (positive and Holm-significant in 5 of 5 specifications
 vanishes with 250-day windows; the other episodes change sign with a VAR(2). The text reports this.
 Build: `make journal` (or `python run_all.py centring figures --offline`, then
 `python -m src.paper_numbers_journal`, then compile `paper_journal/main.tex` and `supplement.tex` with `-jobname` so the PDFs are `Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` and `Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`; `make journal` does this).
+
+**D27 (16 Dec) - Journal extensions (post hoc, exploratory).** Added in `src/analysis/extensions.py`, stage
+`extensions`, config block `extensions`: (1) moving-block bootstrap bias correction (2*est - mean of draws) and
+basic/percentile 90% intervals for the centred and hit-based GITSI, evaluated by Monte Carlo (T = 200,
+tau = 0.95, 100 reps x 49 draws, blocks of 10) and applied to every rolling window. It roughly halves the bias
+with no spillover and basic intervals cover 74-83% (nominal 90%); reported as such, not as a full fix.
+(2) Tail-only dependence: survival Clayton copula (Marshall-Olkin) with normal margins; only the hit-based index
+separates the upper from the lower tail. (3) Re-analysis of Chatziantoniou, Gabauer and Stenfors (2021) with the
+data of ConnectednessApproach 1.0.4 (`src/data/load_cgs2021.py`, needs `rdata`; CSV not redistributed) and
+their reported settings (QVAR(1), H = 20, 200-day windows; step 5 here to save time): centring flattens the
+full-sample tail U-shape. (4) Net-transmitter rankings, India system: centring changes the top transmitter in
+44% of windows. (5) Seven-variable system (India VIX) and weekly data (104-week windows). (6) Corollary 2:
+with diagonal Phi_l the closed forms are exact at every horizon (proof in the paper; test in
+tests/test_centring.py). (7) `software/centred_qconnect.py`, a single-file implementation (tested against the
+pipeline). (8) ASMBI artwork: journal figures exported as 600 dpi LZW TIFF, episode shading as hatching (no
+tints). With the bias correction the 2013 episode is no longer significant; the text now says 2026 is the one
+episode that survives every check.

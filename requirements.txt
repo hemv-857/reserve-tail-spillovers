@@ -7,3 +7,4 @@ matplotlib==3.11.2
 PyYAML==6.0.3
 requests==2.34.2
 pytest==9.2.0
+rdata==1.1.0             # reads the cgs2021 dataset from the ConnectednessApproach R package

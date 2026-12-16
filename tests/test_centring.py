@@ -97,3 +97,46 @@ def test_heterogeneous_offsets_closed_form():
     expected = np.outer(q, q) / (1 + q[:, None] * (q.sum() - q)[:, None])
     np.fill_diagonal(expected, 1 / (1 + q * (q.sum() - q)))
     assert np.allclose(th, expected)
+
+
+@pytest.mark.parametrize("H", [1, 5, 20])
+def test_closed_forms_hold_with_diagonal_dynamics(H):
+    """Corollary 2: with diagonal Phi_l (own lags only) the MA matrices are diagonal and cancel in the GFEVD, so
+    Propositions 1, 2 and S1 hold exactly at every horizon."""
+    rng = np.random.default_rng(3)
+    K, n_src = 6, 4
+    names = [f"v{i}" for i in range(K)]
+    phi = [np.diag(rng.uniform(-0.6, 0.6, K)), np.diag(rng.uniform(-0.3, 0.3, K))]
+    z = norm.ppf(0.95)
+    sigma = np.eye(K) + z ** 2 * np.ones((K, K))
+    num = indices(gfevd(phi, sigma, H), names, names[:n_src], names[n_src:])
+    cf = offset_indices(z, K, n_src)
+    assert np.isclose(num["TCI"], cf["TCI"]) and np.isclose(num["GITSI"], cf["S2T"])
+    # heterogeneous offsets and scales (Proposition S1)
+    zs, sd = rng.uniform(0.5, 2.0, K), rng.uniform(0.5, 3.0, K)
+    sig = np.diag(sd ** 2) + np.outer(zs * sd, zs * sd)
+    q = zs ** 2 / (1 + zs ** 2)
+    th = np.outer(q, q) / (1 + q * (q.sum() - q))[:, None]
+    np.fill_diagonal(th, 1 / (1 + q * (q.sum() - q)))
+    assert np.allclose(gfevd(phi, sig, H), th)
+    # a non-diagonal Phi breaks the equality (the corollary is not vacuous)
+    phi_nd = [phi[0] + 0.3 * (np.ones((K, K)) - np.eye(K))]
+    assert not np.isclose(indices(gfevd(phi_nd, sigma, max(H, 2)), names, names[:n_src], names[n_src:])["TCI"],
+                          cf["TCI"])
+
+
+def test_survival_clayton_has_upper_but_not_lower_tail_dependence():
+    from src.analysis.extensions import survival_clayton_normal
+    y = survival_clayton_normal(200_000, 2, 2.0, np.random.default_rng(0))
+    q_hi, q_lo = np.quantile(y, 0.99, axis=0), np.quantile(y, 0.01, axis=0)
+    up = np.mean((y[:, 0] > q_hi[0]) & (y[:, 1] > q_hi[1])) / 0.01
+    lo = np.mean((y[:, 0] < q_lo[0]) & (y[:, 1] < q_lo[1])) / 0.01
+    assert up > 0.55 and lo < 0.25          # lambda_U = 2^(-1/2) = 0.71; lambda_L = 0
+    assert np.allclose(y.std(0), 1, atol=0.02) and np.allclose(y.mean(0), 0, atol=0.02)
+
+
+def test_block_bootstrap_indices():
+    from src.analysis.extensions import block_indices
+    ix = block_indices(203, 10, np.random.default_rng(1))
+    assert len(ix) == 203 and ix.min() >= 0 and ix.max() < 203
+    assert np.all((np.diff(ix[:10]) == 1) | (np.diff(ix[:10]) == -202))

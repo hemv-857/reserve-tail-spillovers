@@ -22,7 +22,7 @@ synthetic:
 clean:
 	rm -rf results/cache/* results/tables/* results/figures/*
 journal:
-	$(PY) run_all.py centring figures --offline
+	$(PY) run_all.py centring extensions figures --offline
 	$(PY) -m src.paper_numbers_journal
 	cd paper_journal && pdflatex -interaction=nonstopmode -jobname=Varshney_Sharma_2026_Spurious_Tail_Spillovers main.tex && bibtex Varshney_Sharma_2026_Spurious_Tail_Spillovers && pdflatex -interaction=nonstopmode -jobname=Varshney_Sharma_2026_Spurious_Tail_Spillovers main.tex && pdflatex -interaction=nonstopmode -jobname=Varshney_Sharma_2026_Spurious_Tail_Spillovers main.tex
 	cd paper_journal && pdflatex -interaction=nonstopmode -jobname=Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement supplement.tex && pdflatex -interaction=nonstopmode -jobname=Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement supplement.tex

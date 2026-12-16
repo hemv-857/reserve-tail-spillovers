@@ -37,6 +37,8 @@ The uncentred generalised forecast-error variance decomposition is, for every ho
 With $\Phi_l=0$ only $A_0=I$ is non-zero, so $\theta_{ij}=\Sigma_{ij}^2/(\Sigma_{ii}\Sigma_{jj})$. Here $\Sigma_{ij}=\sigma_i\sigma_j z_i z_j$ for $i\neq j$ and $\Sigma_{ii}=\sigma_i^2(1+z_i^2)$, so $\theta_{ij}=z_i^2z_j^2/\{(1+z_i^2)(1+z_j^2)\}=q_iq_j$ and $\theta_{ii}=1$. Row $i$ sums to $1+q_i\sum_{k\neq i}q_k$.
 \end{proof}
 
+\paragraph{Diagonal dynamics.} If every $\Phi_l$ is diagonal, so that each variable depends only on its own lags, every $A_h$ is diagonal with entries $a_{i,h}$. Then $e_i'A_h\Sigma e_j=a_{i,h}\Sigma_{ij}$ and $e_i'A_h\Sigma A_h'e_i=a_{i,h}^2\Sigma_{ii}$, and the factor $\sum_h a_{i,h}^2$ cancels between numerator and denominator of the decomposition, leaving $\theta_{ij}=\Sigma_{ij}^2/(\Sigma_{ii}\Sigma_{jj})$ at every horizon. Proposition~S1, and Propositions~1 and~2 of the main text, therefore hold exactly for any VAR($p$) with own-lag dynamics only (Corollary~2 of the main text).
+
 Three implications follow. (i) A variable with a larger offset both receives and sends more spurious spillover, so the spurious network is not uniform: its directional pattern follows the ranking of $|z_i|$, which depends on the tail shape of each variable. (ii) With $q_i=q$ for all $i$ the formula reduces to Proposition~1, with $r=q^2$. (iii) The offset-only benchmark used in the main text equals this formula evaluated at the estimated offsets and variances. A unit test in the replication package checks the formula against the numerical decomposition.
 
 \section*{Supporting tables}
@@ -57,6 +59,18 @@ Three implications follow. (i) A variable with a larger offset both receives and
 \caption{Rolling GITSI($\tau=0.95$) under alternative specifications: mean of the rolling index and episode mean minus non-episode mean (percentage points). Newey--West errors with lags equal to window length divided by step; Holm correction within each specification and index. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
 \centering
 \adjustbox{max width=\textwidth}{\input{tables/table_robust.tex}}
+\end{table}
+
+\begin{table}[h]
+\caption{Rolling GITSI($\tau=0.95$) in two further systems: seven variables (India VIX added as a third Indian variable; \sysSevenWindow-day windows, \sysSevenN{} days) and weekly data (\sysWeeklyWindow-week windows moved one week at a time, \sysWeeklyN{} weeks). Mean of the rolling index and episode mean minus non-episode mean (percentage points); Newey--West errors with lags equal to window length divided by step; Holm correction within each system and index. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
+\centering
+\adjustbox{max width=\textwidth}{\input{tables/table_systems.tex}}
+\end{table}
+
+\begin{table}[h]
+\caption{Re-analysis of Chatziantoniou, Gabauer and Stenfors (2021): full-sample total connectedness index (\%) of daily changes in 1-year swap rates (USD, EUR, GBP, JPY; \cgsNobs{} days, \cgsStart--\cgsEnd), QVAR(1), $H=20$, by quantile and residual matrix. Closed form: Proposition~1 with $K=4$ at the estimated mean standardised offset (last column).}
+\centering
+\adjustbox{max width=\textwidth}{\input{tables/table_cgs.tex}}
 \end{table}
 
 \end{document}

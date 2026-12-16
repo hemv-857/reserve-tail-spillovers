@@ -218,11 +218,177 @@ def table_robust(cfg: dict, paths: Paths) -> str:
     return "\\footnotesize\n" + "\n".join(lines) + "\n"
 
 
+def _pct(x) -> str:
+    return f(100.0 * float(x), 0)
+
+
+def ext_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
+    """Macros for the journal extensions (src/analysis/extensions.py)."""
+    T, out = paths.tables, {}
+    e = cfg["extensions"]
+    words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+    # tail-only dependence
+    fp_ = T / "ext_tail_sim.csv"
+    if fp_.exists():
+        a = pd.read_csv(fp_)
+        dep = a[a["theta"] > 0]
+        for m, tag in (("hit", "Hit"), ("centred", "Cen"), ("uncentred", "Unc")):
+            for Tn, tt in ((200, "Short"), (1000, "Long")):
+                g = dep[(dep["method"] == m) & (dep["T"] == Tn)]["upper_minus_lower"]
+                out[f"tailGap{tag}{tt}Min"], out[f"tailGap{tag}{tt}Max"] = _n(g.min()), _n(g.max())
+        h = dep[dep["method"] == "hit"]["share_gap_positive"]
+        out["tailHitSharePosMin"] = _pct(h.min())
+        out["tailReps"] = str(int(e["tail_sim"]["reps"]))
+        th = sorted(x for x in e["tail_sim"]["thetas"] if x > 0)
+        out["tailThetas"] = ", ".join(f"{x:g}" for x in th)
+        lam = [2 ** (-1 / x) for x in th]
+        out["tailLambdaMin"], out["tailLambdaMax"] = f(min(lam), 2), f(max(lam), 2)
+        z = a[(a["theta"] == 0) & (a["method"] == "hit")]
+        out["tailGapHitNull"] = _n(z["upper_minus_lower"].abs().max())
+    # CGS (2021)
+    fs, fj = T / "ext_cgs_static.csv", T / "ext_cgs_summary.json"
+    if fs.exists() and fj.exists():
+        st = pd.read_csv(fs)
+        with open(fj, encoding="utf8") as fh:
+            cs = json.load(fh)
+        out["cgsNobs"] = f"{int(cs['n_obs']):,}"
+        out["cgsStart"], out["cgsEnd"] = cs["start"][:4], cs["end"][:4]
+        out["cgsWindows"] = str(cs["n_windows"])
+        g = st.set_index(st["tau"].round(2))
+        for t, w in ((0.05, "Five"), (0.5, "Fifty"), (0.95, "NinetyFive")):
+            for k in ("uncentred", "centred", "hit", "offset_only"):
+                out[f"cgsSt{METH[k]}{w}"] = _n(g.loc[t, f"TCI_{k}"])
+            out[f"cgsStCfEmp{w}"] = _n(g.loc[t, "closed_form_TCI_empirical_z"])
+            out[f"cgsStZ{w}"] = f(g.loc[t, "z_offset_mean"], 2)
+        out["cgsStCenMin"], out["cgsStCenMax"] = _n(st["TCI_centred"].min()), _n(st["TCI_centred"].max())
+        for t, w in (("0.05", "Five"), ("0.50", "Fifty"), ("0.95", "NinetyFive")):
+            for k in ("uncentred", "centred", "hit", "offset_only"):
+                out[f"cgsRoll{METH[k]}{w}"] = _n(cs[f"mean_TCI_{k}_{t}"])
+        for t, w in (("0.05", "Five"), ("0.95", "NinetyFive")):
+            out[f"cgsTopDiff{w}"] = _pct(cs[f"top_transmitter_differs_{t}"])
+            out[f"cgsGapCen{w}"] = _n(cs[f"mean_tail_minus_median_centred_{t}"])
+            out[f"cgsGapUnc{w}"] = _n(cs[f"mean_tail_minus_median_uncentred_{t}"])
+            out[f"cgsAboveCen{w}"] = _pct(cs[f"share_tail_above_median_centred_{t}"])
+            flips = [v for k2, v in cs.items() if k2.startswith("net_sign_flip_") and k2.endswith(t)]
+            out[f"cgsFlipMin{w}"], out[f"cgsFlipMax{w}"] = _pct(min(flips)), _pct(max(flips))
+        out["cgsCorrUncOff"] = f(cs["corr_unc_offset_0.95"], 2)
+    # rankings in the India system
+    fr = T / "ext_rankings.csv"
+    if fr.exists():
+        r = pd.read_csv(fr).dropna(subset=["n_windows"])
+        r = r[r["n_windows"] > 0].iloc[0]
+        out["rankTopDiff"], out["rankRecvDiff"] = _pct(r["top_transmitter_differs"]), _pct(r["top_receiver_differs"])
+        out["rankKendall"] = f(r["mean_kendall_tau"], 2)
+        fl = r[[c for c in r.index if c.startswith("sign_flip_")]]
+        out["rankFlipMin"], out["rankFlipMax"] = _pct(fl.min()), _pct(fl.max())
+    # larger and weekly systems
+    fsy = T / "ext_systems.csv"
+    if fsy.exists():
+        sy = pd.read_csv(fsy)
+        for spec, tag in (("Seven variables (India VIX)", "Seven"), ("Weekly", "Weekly")):
+            sub = sy[(sy["spec"] == spec)]
+            for m in ("uncentred", "centred", "hit"):
+                for ep, et in EP.items():
+                    rr = sub[(sub["index"] == m) & (sub["episode"] == ep)].iloc[0]
+                    out[f"sys{tag}{METH[m]}{et}"] = ("+" if round(rr["diff"], 1) > 0 else "") + _n(rr["diff"])
+                    out[f"sys{tag}{METH[m]}{et}Holm"] = fp(rr["p_holm"])
+            out[f"sys{tag}N"] = f"{int(sub['n_obs'].iloc[0]):,}"
+            out[f"sys{tag}Window"] = str(int(sub["window"].iloc[0]))
+            cen = sub[sub["index"] == "centred"]
+            out[f"sys{tag}CenPos"] = words[int(((cen["diff"] > 0) & (cen["p_holm"] < 0.05)).sum())]
+    # bootstrap bias correction
+    fb = T / "ext_bias_sim.csv"
+    if fb.exists():
+        b = pd.read_csv(fb)
+        c = b[b["method"] == "centred"]
+        out["bcB"], out["bcBlock"] = str(int(e["bias_sim"]["B"])), str(int(e["bias_sim"]["block"]))
+        out["bcReps"] = str(int(e["bias_sim"]["reps"]))
+        for d, dt in (("gauss", "Gauss"), ("t", "T")):
+            z = c[(c["dist"] == d) & (c["s"] == 0)].iloc[0]
+            out[f"bcEst{dt}Zero"], out[f"bcBc{dt}Zero"] = _n(z["mean_est"]), _n(z["mean_bc"])
+        bias_e = (c["mean_est"] - c["true"]).abs()
+        bias_b = (c["mean_bc"] - c["true"]).abs()
+        out["bcBiasEstMin"], out["bcBiasEstMax"] = _n(bias_e.min()), _n(bias_e.max())
+        out["bcBiasBcMin"], out["bcBiasBcMax"] = _n(bias_b.min()), _n(bias_b.max())
+        out["bcRmseRatioMin"] = _pct((c["rmse_bc"] / c["rmse_est"]).min())
+        out["bcRmseRatioMax"] = _pct((c["rmse_bc"] / c["rmse_est"]).max())
+        out["bcCoverBasicMin"], out["bcCoverBasicMax"] = _pct(c["cover_basic"].min()), _pct(c["cover_basic"].max())
+        out["bcCoverPctMin"], out["bcCoverPctMax"] = _pct(c["cover_pct"].min()), _pct(c["cover_pct"].max())
+    fa = T / "ext_bias_rolling.csv"
+    if fa.exists():
+        ra = pd.read_csv(fa)
+        out["bcAppMeanEst"], out["bcAppMeanBc"] = _n(ra["est_centred"].mean()), _n(ra["bc_centred"].mean())
+        out["bcAppMeanWidth"] = _n((ra["basic_hi_centred"] - ra["basic_lo_centred"]).mean())
+        ep = pd.read_csv(T / "ext_bias_episodes.csv")
+        for col, tag in (("bc_centred", "Bc"), ("est_centred", "Est"), ("bc_hit", "BcHit")):
+            for e2, et in EP.items():
+                rr = ep[(ep["index"] == col) & (ep["episode"] == e2)].iloc[0]
+                out[f"bcEp{tag}{et}"] = ("+" if round(rr["diff"], 1) > 0 else "") + _n(rr["diff"])
+                out[f"bcEp{tag}{et}Holm"] = fp(rr["p_holm"])
+            out[f"bcEpBase{tag}"] = _n(ep[ep["index"] == col]["baseline_mean"].iloc[0])
+        # windows in the 2026 episode whose bias-corrected interval lies wholly above the calm-period mean
+        base = float(ep[ep["index"] == "bc_centred"]["baseline_mean"].iloc[0])
+        d = pd.to_datetime(ra["date"])
+        w26 = ra[d >= pd.Timestamp(cfg["episodes"]["westasia_2026"]["start"])]
+        out["bcAppWestasiaAbove"] = _pct((w26["basic_lo_centred"] > base).mean()) if len(w26) else "--"
+    return out
+
+
+def table_bias(cfg: dict, paths: Paths) -> str:
+    b = pd.read_csv(paths.tables / "ext_bias_sim.csv")
+    b = b[b["method"] == "centred"]
+    lines = ["\\begin{tabular}{llrrrrrrr}", "\\toprule",
+             "Innovations & $s$ & True & Estimate & Bias-corrected & RMSE & RMSE (b.c.) & Basic & Percentile \\\\",
+             "\\midrule"]
+    for k, (d, lab) in enumerate((("gauss", "Gaussian"), ("t", "Student-$t$"))):
+        if k:
+            lines.append("\\midrule")
+        for j, (_, r) in enumerate(b[b["dist"] == d].sort_values("s").iterrows()):
+            lines.append(f"{lab if j == 0 else ''} & {r['s']:g} & {_n(r['true'])} & {_n(r['mean_est'])} & "
+                         f"{_n(r['mean_bc'])} & {_n(r['rmse_est'])} & {_n(r['rmse_bc'])} & "
+                         f"{_pct(r['cover_basic'])} & {_pct(r['cover_pct'])} \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\\footnotesize\n" + "\n".join(lines) + "\n"
+
+
+def table_systems(cfg: dict, paths: Paths) -> str:
+    sy = pd.read_csv(paths.tables / "ext_systems.csv")
+    eps = list(cfg["episodes"])
+    lines = ["\\begin{tabular}{ll" + "r" * (len(eps) + 1) + "}", "\\toprule",
+             "System & $\\Sigma(\\tau)$ & Mean & " + " & ".join(cfg["episodes"][e]["label"] for e in eps) + " \\\\",
+             "\\midrule"]
+    for k, spec in enumerate(sy["spec"].unique()):
+        if k:
+            lines.append("\\midrule")
+        for j, m in enumerate(("uncentred", "centred", "hit")):
+            sub = sy[(sy["spec"] == spec) & (sy["index"] == m)].set_index("episode")
+            cells = [_n(sub.loc[e, "diff"]) + stars(sub.loc[e, "p_holm"]) if e in sub.index and pd.notna(sub.loc[e, "diff"])
+                     else "--" for e in eps]
+            lines.append(f"{spec if j == 0 else ''} & {METH_LBL[m]} & {_n(sub['mean_index'].iloc[0])} & "
+                         + " & ".join(cells) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\\footnotesize\n" + "\n".join(lines) + "\n"
+
+
+def table_cgs(cfg: dict, paths: Paths) -> str:
+    st = pd.read_csv(paths.tables / "ext_cgs_static.csv")
+    order = ["uncentred", "offset_only", "centred", "hit"]
+    lines = ["\\begin{tabular}{l" + "r" * (len(order) + 2) + "}", "\\toprule",
+             "$\\tau$ & " + " & ".join(METH_LBL[m] for m in order) + " & Closed form & Mean $|\\hat z|$ \\\\",
+             "\\midrule"]
+    for _, r in st.iterrows():
+        lines.append(f"{r['tau']:.2f} & " + " & ".join(_n(r[f'TCI_{m}']) for m in order)
+                     + f" & {_n(r['closed_form_TCI_empirical_z'])} & {f(r['z_offset_mean'], 2)} \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    return "\\footnotesize\n" + "\n".join(lines) + "\n"
+
+
 def main() -> None:
     cfg = load_config()
     paths = get_paths(cfg)
     OUT.mkdir(parents=True, exist_ok=True)
     nums = numbers(cfg, paths)
+    nums.update(ext_numbers(cfg, paths))
     body = "% Generated by src/paper_numbers_journal.py. Do not edit.\n" + "\n".join(
         f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(nums.items())) + "\n"
     (OUT / "macros.tex").write_text(body, encoding="utf-8")
@@ -233,12 +399,19 @@ def main() -> None:
     (OUT / "table_sim_050.tex").write_text(table_sim(cfg, paths, 0.50), encoding="utf-8")
     if (paths.tables / "centring_robustness.csv").exists():
         (OUT / "table_robust.tex").write_text(table_robust(cfg, paths), encoding="utf-8")
+    for name, fn, src in (("table_bias.tex", table_bias, "ext_bias_sim.csv"),
+                          ("table_systems.tex", table_systems, "ext_systems.csv"),
+                          ("table_cgs.tex", table_cgs, "ext_cgs_static.csv")):
+        if (paths.tables / src).exists():
+            (OUT / name).write_text(fn(cfg, paths), encoding="utf-8")
     import shutil
     figdir = ROOT / "paper_journal" / "figures"
     figdir.mkdir(parents=True, exist_ok=True)
-    for name in ("fig7_centring_sim", "fig8_centring_rolling"):
-        shutil.copy2(paths.figures / f"{name}.pdf", figdir / f"{name}.pdf")
-    print(f"wrote {len(nums)} macros and 3 tables to {OUT}")
+    for name in ("fig7_centring_sim", "fig8_centring_rolling", "fig9_bias_rolling", "fig10_tail_sim", "fig11_cgs"):
+        for ext in ("pdf", "tif"):
+            if (paths.figures / f"{name}.{ext}").exists():
+                shutil.copy2(paths.figures / f"{name}.{ext}", figdir / f"{name}.{ext}")
+    print(f"wrote {len(nums)} macros and the tables to {OUT}")
 
 
 if __name__ == "__main__":

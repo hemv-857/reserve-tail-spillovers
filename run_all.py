@@ -8,6 +8,8 @@ Stages (default: all, in order): tests data build analysis robustness figures ta
   robustness Plan 5.8 checks (quantile regressions and rolling connectedness)
   review     post-hoc checks added after external review (dollar index, null bounds, trend, reserve figures)
   centring   journal version: offset term in uncentred quantile connectedness (closed form, Monte Carlo, application)
+  extensions journal version: bootstrap bias correction, tail-only dependence, CGS (2021) re-analysis, rankings,
+             larger and weekly systems
   figures    Figures 1-6
   tables     Tables 1-7 + macros.tex with every number quoted in the paper
   paper      pdflatex + bibtex of paper/main.tex -> paper/Varshney_Sharma_2026_Reserves_Tail_Spillovers_India.pdf
@@ -21,7 +23,8 @@ import time
 
 from src.utils import ROOT, get_logger, get_paths, load_config, log_environment
 
-STAGES = ["tests", "data", "build", "analysis", "robustness", "review", "centring", "figures", "tables", "paper"]
+STAGES = ["tests", "data", "build", "analysis", "robustness", "review", "centring", "extensions", "figures", "tables",
+          "paper"]
 
 
 def main() -> None:
@@ -64,7 +67,7 @@ def main() -> None:
         build(cfg, paths)
 
     df = None
-    if any(s in stages for s in ("analysis", "robustness", "review", "centring", "figures", "tables")):
+    if any(s in stages for s in ("analysis", "robustness", "review", "centring", "extensions", "figures", "tables")):
         from src.analysis.common import load_frame
         df = load_frame(cfg, paths)
         df.to_csv(paths.processed / "model_frame_daily.csv", date_format="%Y-%m-%d")
@@ -87,6 +90,9 @@ def main() -> None:
     if "centring" in stages:
         from src.analysis import centring
         centring.run(cfg, paths, df)
+    if "extensions" in stages and not args.synthetic:
+        from src.analysis import extensions
+        extensions.run(cfg, paths, df)
     if "figures" in stages:
         from src.viz.plots import all_figures
         all_figures(cfg, paths, df)

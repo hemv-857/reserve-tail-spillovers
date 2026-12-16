@@ -28,3 +28,5 @@ paper_journal/*.ttt
 paper_journal/*.fff
 paper/*.ttt
 paper/*.fff
+# third-party dataset (ConnectednessApproach / Bloomberg); rebuilt by src/data/load_cgs2021.py
+data/raw/auto/cgs2021.csv

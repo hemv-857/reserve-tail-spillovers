@@ -74,12 +74,18 @@ config/config.yaml        all dates, quantiles, windows, buffers, seeds, sources
 src/data/                 downloads (FRED/Yahoo, IMF/World Bank), manual-file loaders, alignment, synthetic data
 src/features/             global shocks (scaling, PC1, VIF), buffers B1-B4 (publication lags, expanding z-scores)
 src/models/               quantile regression, moving-block bootstrap, quantile VAR, GFEVD connectedness
-src/analysis/             RQ1 (P1), RQ2-3 (P2, P3), RQ4 (P4), episodes, robustness, post-review checks
+src/analysis/             RQ1 (P1), RQ2-3 (P2, P3), RQ4 (P4), episodes, robustness, post-review checks;
+                          centring.py (offset term) and extensions.py (bias correction, tail-only dependence,
+                          CGS 2021 re-analysis, rankings, larger and weekly systems) for the journal version
 src/viz/                  figures and LaTeX tables
-src/paper_numbers.py      macros for every number in the text
+src/paper_numbers.py      macros for every number in the conference paper (paper_numbers_journal.py: journal)
+software/centred_qconnect.py  single-file quantile connectedness with uncentred/centred/hit residual matrices
+                          and the offset-only benchmark (numpy + statsmodels); tested in tests/test_software.py
 tests/                    alignment/no look-ahead, buffers, schemas, QVAR validation, models
 results/                  tables (CSV/JSON/TeX), figures (PDF/PNG), logs
-paper/                    main.tex, sections/, refs.bib, generated tables/ and figures/
+paper/                    conference paper: main.tex, sections/, refs.bib, generated tables/ and figures/
+paper_journal/            journal manuscript and Supporting Information (ASMBI, QRD 2027), cover letter,
+                          figures as PDF and 600 dpi TIFF
 ```
 
 ## License

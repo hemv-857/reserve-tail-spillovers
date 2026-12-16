@@ -172,6 +172,14 @@ centring:
     taus: [0.50, 0.90, 0.95]
     reps: 200
 
+# Journal extensions (src/analysis/extensions.py, DECISIONS D27)
+extensions:
+  bias_sim: {tau: 0.95, T: [200], reps: 100, B: 49, block: 10}
+  bias_app: {B: 49, block: 10}
+  tail_sim: {thetas: [0.0, 1.0, 2.0, 4.0], T: [200, 1000], taus: [0.05, 0.50, 0.95], reps: 200}
+  cgs2021: {p: 1, horizon: 20, window: 200, step: 5, taus_static: [0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95], taus_rolling: [0.05, 0.50, 0.95]}
+  systems: {weekly_window: 104, weekly_step: 1}
+
 episodes:
   taper_2013: {label: "Taper tantrum", start: "2013-05-22", end: "2013-09-30"}
   em_2018: {label: "EM sell-off 2018", start: "2018-04-01", end: "2018-12-31"}

@@ -19,19 +19,26 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.titlesize": 9
                      "axes.spines.right": False, "figure.dpi": 150, "savefig.bbox": "tight"})
 
 
-def _save(fig, paths: Paths, name: str) -> None:
+def _save(fig, paths: Paths, name: str, tiff: bool = False) -> None:
     for d in (paths.figures, paths.paper_figures):
         fig.savefig(d / f"{name}.pdf")
     fig.savefig(paths.figures / f"{name}.png", dpi=150)
+    if tiff:  # journal artwork (ASMBI): 600 dpi TIFF, LZW-compressed
+        fig.savefig(paths.figures / f"{name}.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
 
 
-def _shade(ax, cfg: dict, end: pd.Timestamp, label: bool = False) -> None:
+def _shade(ax, cfg: dict, end: pd.Timestamp, label: bool = False, hatch: bool = False) -> None:
+    """Mark the stress episodes: grey tint (conference figures) or hatching without tint (journal artwork)."""
     for i, (k, e) in enumerate(cfg["episodes"].items()):
         a = pd.Timestamp(e["start"])
         b = end if e["end"] == "latest" else pd.Timestamp(e["end"])
         if a <= end:
-            ax.axvspan(a, b, color="0.85", lw=0, zorder=0, label="Stress episodes" if (label and i == 0) else None)
+            lab = "Stress episodes" if (label and i == 0) else None
+            if hatch:
+                ax.axvspan(a, b, facecolor="none", edgecolor="0.55", hatch="////", lw=0, zorder=0, label=lab)
+            else:
+                ax.axvspan(a, b, color="0.85", lw=0, zorder=0, label=lab)
 
 
 def fig1_levels(cfg: dict, paths: Paths, df: pd.DataFrame) -> None:
@@ -194,6 +201,9 @@ def all_figures(cfg: dict, paths: Paths, df: pd.DataFrame) -> None:
     fig6_buffer_vs_gitsi(cfg, paths, df)
     fig7_centring_sim(cfg, paths)
     fig8_centring_rolling(cfg, paths)
+    fig9_bias_rolling(cfg, paths)
+    fig10_tail_sim(cfg, paths)
+    fig11_cgs(cfg, paths)
 
 
 METHOD_STYLE = {"uncentred": (OI[5], LS[0], MK[0], "Uncentred"),
@@ -221,7 +231,7 @@ def fig7_centring_sim(cfg: dict, paths: Paths) -> None:
                 g = sub[sub["method"] == m].sort_values("s")
                 ax.plot(g["s"], g["GITSI_mean"], color=col, ls=ls, marker=mk, ms=3.5, lw=1.1, label=lab)
             t0 = sub.drop_duplicates("s").sort_values("s")
-            ax.plot(t0["s"], t0["true_GITSI"], color="0.45", lw=2.2, alpha=0.6, label="Linear population value")
+            ax.plot(t0["s"], t0["true_GITSI"], color="0.6", lw=2.2, label="Linear population value")
             ax.set_title(f"{'Gaussian' if d == 'gauss' else 'Student-t (tail-dependent)'}, T = {T}",
                          loc="left")
             if i == len(dists) - 1:
@@ -231,7 +241,7 @@ def fig7_centring_sim(cfg: dict, paths: Paths) -> None:
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, frameon=False, loc="lower center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout()
-    _save(fig, paths, "fig7_centring_sim")
+    _save(fig, paths, "fig7_centring_sim", tiff=True)
 
 
 def fig8_centring_rolling(cfg: dict, paths: Paths) -> None:
@@ -249,10 +259,87 @@ def fig8_centring_rolling(cfg: dict, paths: Paths) -> None:
         for m in ms:
             col, ls, _, lab = METHOD_STYLE[m]
             ax.plot(r["date"], r[f"GITSI_{m}"], color=col, ls=ls, lw=0.9, label=lab)
-        _shade(ax, cfg, end)
+        _shade(ax, cfg, end, hatch=True)
         ax.set_ylabel(f"GITSI({tt:.2f}) (%)")
-        ax.legend(frameon=False, ncol=2, fontsize=7, loc="upper left")
+        ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, ncol=2, fontsize=7,
+                  loc="upper left")
     axes[0].set_title("Uncentred index and the value implied by the offset alone", loc="left")
     axes[1].set_title("Indices without the offset", loc="left")
     fig.tight_layout()
-    _save(fig, paths, "fig8_centring_rolling")
+    _save(fig, paths, "fig8_centring_rolling", tiff=True)
+
+
+def fig9_bias_rolling(cfg: dict, paths: Paths) -> None:
+    """Rolling centred GITSI(0.95): estimate, bootstrap bias-corrected estimate and 90% basic interval."""
+    f = paths.tables / "ext_bias_rolling.csv"
+    if not f.exists():
+        return
+    r = pd.read_csv(f, parse_dates=["date"])
+    tt = float(cfg["tail_tau"])
+    fig, ax = plt.subplots(figsize=(6.5, 2.8))
+    ax.plot(r["date"], r["est_centred"], color=OI[4], ls=LS[1], lw=0.8, label="Centred (estimate)")
+    ax.plot(r["date"], r["bc_centred"], color=OI[0], ls=LS[0], lw=1.0, label="Bias-corrected")
+    ax.plot(r["date"], r["basic_lo_centred"], color="0.45", ls=LS[3], lw=0.7, label="90% bootstrap interval")
+    ax.plot(r["date"], r["basic_hi_centred"], color="0.45", ls=LS[3], lw=0.7)
+    _shade(ax, cfg, r["date"].max(), hatch=True)
+    ax.set_ylabel(f"GITSI({tt:.2f}) (%)")
+    ax.set_ylim(bottom=0)
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, ncol=3, fontsize=7,
+              loc="upper left")
+    fig.tight_layout()
+    _save(fig, paths, "fig9_bias_rolling", tiff=True)
+
+
+def fig10_tail_sim(cfg: dict, paths: Paths) -> None:
+    """Upper-tail-only dependence: GITSI(0.95) minus GITSI(0.05) against the upper-tail dependence coefficient."""
+    f = paths.tables / "ext_tail_sim.csv"
+    if not f.exists():
+        return
+    a = pd.read_csv(f)
+    Ts = sorted(a["T"].unique())
+    fig, axes = plt.subplots(1, len(Ts), figsize=(6.5, 2.5), sharey=True, squeeze=False)
+    for j, T in enumerate(Ts):
+        ax = axes[0, j]
+        for m in ("uncentred", "centred", "hit"):
+            col, ls, mk, lab = METHOD_STYLE[m]
+            g = a[(a["T"] == T) & (a["method"] == m)].sort_values("lambda_upper")
+            ax.plot(g["lambda_upper"], g["upper_minus_lower"], color=col, ls=ls, marker=mk, ms=3.5, lw=1.1, label=lab)
+        ax.axhline(0, color="0.6", lw=0.6)
+        ax.set_title(f"T = {T}", loc="left")
+        ax.set_xlabel("Upper-tail dependence coefficient")
+        if j == 0:
+            ax.set_ylabel("GITSI(0.95) - GITSI(0.05)")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, loc="lower center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.08))
+    fig.tight_layout()
+    _save(fig, paths, "fig10_tail_sim", tiff=True)
+
+
+def fig11_cgs(cfg: dict, paths: Paths) -> None:
+    """Chatziantoniou, Gabauer and Stenfors (2021) swap data: full-sample TCI across quantiles by residual matrix,
+    and rolling TCI(0.95)."""
+    fs, fr = paths.tables / "ext_cgs_static.csv", paths.tables / "ext_cgs_rolling.csv"
+    if not (fs.exists() and fr.exists()):
+        return
+    s, r = pd.read_csv(fs), pd.read_csv(fr, parse_dates=["date"])
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.7), gridspec_kw={"width_ratios": [1, 1.6]})
+    ax = axes[0]
+    for m in ("uncentred", "offset_only", "centred", "hit"):
+        col, ls, mk, lab = METHOD_STYLE[m]
+        ax.plot(s["tau"], s[f"TCI_{m}"], color=col, ls=ls, marker=mk, ms=3, lw=1.1, label=lab)
+    ax.set_xlabel("Quantile")
+    ax.set_ylabel("TCI (%)")
+    ax.set_title("Full sample", loc="left")
+    ax = axes[1]
+    r95, r50 = r[np.isclose(r["tau"], 0.95)], r[np.isclose(r["tau"], 0.5)]
+    for m in ("uncentred", "offset_only", "centred"):
+        col, ls, _, lab = METHOD_STYLE[m]
+        ax.plot(r95["date"], r95[f"TCI_{m}"], color=col, ls=ls, lw=0.8, label=lab)
+    ax.plot(r50["date"], r50["TCI_centred"], color="0.6", ls="-", lw=0.8, label="Median (any matrix)")
+    ax.set_title("Rolling 200-day windows, quantile 0.95", loc="left")
+    h, l = axes[0].get_legend_handles_labels()
+    h2, l2 = ax.get_legend_handles_labels()
+    fig.legend(h + h2[-1:], l + l2[-1:], frameon=False, loc="lower center", ncol=5, fontsize=7,
+               bbox_to_anchor=(0.5, -0.07))
+    fig.tight_layout()
+    _save(fig, paths, "fig11_cgs", tiff=True)
