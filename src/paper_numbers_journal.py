@@ -237,7 +237,7 @@ def ext_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
                 g = dep[(dep["method"] == m) & (dep["T"] == Tn)]["upper_minus_lower"]
                 out[f"tailGap{tag}{tt}Min"], out[f"tailGap{tag}{tt}Max"] = _n(g.min()), _n(g.max())
         h = dep[dep["method"] == "hit"]["share_gap_positive"]
-        out["tailHitSharePosMin"] = _pct(h.min())
+        out["tailHitSharePosMin"] = str(int(np.floor(100.0 * float(h.min()) + 1e-9)))   # a lower bound: round down
         out["tailReps"] = str(int(e["tail_sim"]["reps"]))
         th = sorted(x for x in e["tail_sim"]["thetas"] if x > 0)
         out["tailThetas"] = ", ".join(f"{x:g}" for x in th)
