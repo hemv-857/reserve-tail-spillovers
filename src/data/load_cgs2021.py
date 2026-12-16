@@ -67,9 +67,19 @@ def load(raw_dir: Path) -> tuple[pd.DataFrame, dict]:
     return df, meta
 
 
+def record(paths, meta: dict) -> None:
+    """Write the cgs2021 row of data/MANIFEST.csv (the CSV hash plus the pinned tarball's hash)."""
+    from src.utils import update_manifest
+    update_manifest(paths, "cgs2021", paths.raw_auto / "cgs2021.csv",
+                    f"CRAN ConnectednessApproach {VERSION} data(cgs2021); {URL}", "date,USD1Y,EUR1Y,GBP1Y,JPY1Y",
+                    f"{meta['start']} to {meta['end']}; tarball sha256 {meta['tarball_sha256']}; not redistributed")
+
+
 if __name__ == "__main__":
     import json
     root = Path(__file__).resolve().parents[2]
     d, m = load(root / "data" / "raw" / "auto")
+    from src.utils import get_paths, load_config
+    record(get_paths(load_config()), m)
     print(json.dumps(m, indent=2))
     print(d.describe().T)

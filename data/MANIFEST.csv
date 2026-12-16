@@ -1,5 +1,6 @@
 name,file,source,retrieved_utc,sha256,rows,schema,note
 brent,data/raw/auto/brent.csv,fred:DCOILBRENTEU,2026-12-16 05:00:39,f885d9240ae8be06bc41c60698c3213a6a514f1e35ec78b602fa8762253646da,5037,"date,value,source,source_id",2007-01-02 to 2026-12-08
+cgs2021,data/raw/auto/cgs2021.csv,CRAN ConnectednessApproach 1.0.4 data(cgs2021); https://cran.r-project.org/src/contrib/ConnectednessApproach_1.0.4.tar.gz,2026-12-16 08:58:27,f4b9815cb74e7e8ffa6a0c03bae45df26be51e7c5a980d62db6a3c146553ce10,3899,"date,USD1Y,EUR1Y,GBP1Y,JPY1Y",2005-01-04 to 2020-12-18; tarball sha256 a43f53ba93faf76c53d0ac5c2a1fda1a09fc04a9eba68b6640b8ee60f467f073; not redistributed
 fed_broad_weights_india,data/raw/auto/fed_broad_weights_india.csv,Federal Reserve H.10 broad index weights,2026-12-16 05:00:43,235ce45e78c19c2aba15120607673e20cdf7ddd4d6499e22931142f97425a4c1,21,"year,india_weight_pct",2006 to 2026
 imports_monthly,data/raw/auto/imports_monthly.csv,IMF IMTS API (IND.MG_CIF_USD.G001.M),2026-12-16 05:01:00,7030a5b0b0b74e0f4c1da1853bd1d7264538ee486547d434858f7189a4018358,794,"month,imports_usd_bn",1960-01-31 to 2026-08-31
 india_vix,data/raw/auto/india_vix.csv,yahoo:^INDIAVIX,2026-12-16 05:00:42,9d0db8966ee92eaa7ad20e78fb476e876f02e9f98f8046a50136dc6efa463975,4601,"date,value,source,source_id",2008-03-03 to 2026-12-14

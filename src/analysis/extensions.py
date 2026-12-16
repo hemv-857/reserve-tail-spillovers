@@ -254,8 +254,8 @@ def run_cgs(cfg: dict, paths: Paths) -> dict:
     e = cfg["extensions"]["cgs2021"]
     f = paths.raw_auto / "cgs2021.csv"
     if not f.exists():
-        from src.data.load_cgs2021 import load
-        load(f.parent)
+        from src.data.load_cgs2021 import load, record
+        record(paths, load(f.parent)[1])
     data = pd.read_csv(f, index_col=0, parse_dates=True)
     names = list(data.columns)
     y = ((data - data.mean()) / data.std()).to_numpy()
