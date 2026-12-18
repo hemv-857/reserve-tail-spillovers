@@ -108,6 +108,10 @@ def main() -> None:
         for cmd in (tex, ["bibtex", job], tex, tex):
             subprocess.run(cmd, cwd=paper, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         log.info("paper built: %s", (paper / f"{job}.pdf").exists())
+    from src.models.quantreg import FIT_STATS
+    if FIT_STATS["fits"]:
+        log.info("quantile fits: %d, of which %d reached the iteration limit", FIT_STATS["fits"],
+                 FIT_STATS["iteration_limit"])
     log.info("done in %.1f min", (time.time() - t0) / 60)
 
 

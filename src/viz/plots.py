@@ -319,8 +319,8 @@ def fig10_tail_sim(cfg: dict, paths: Paths) -> None:
         if j == 0:
             ax.set_ylabel("GITSI(0.95) - GITSI(0.05)")
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, loc="lower center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.08))
-    fig.tight_layout()
+    fig.legend(h, l, frameon=False, loc="upper center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
     _save(fig, paths, "fig10_tail_sim", tiff=True)
 
 
@@ -349,7 +349,7 @@ def fig11_cgs(cfg: dict, paths: Paths) -> None:
     ax.set_xlabel("Window end date")
     h, l = axes[0].get_legend_handles_labels()
     h2, l2 = ax.get_legend_handles_labels()
-    fig.legend(h + h2[-1:], l + l2[-1:], frameon=False, loc="lower center", ncol=5, fontsize=7,
-               bbox_to_anchor=(0.5, -0.07))
-    fig.tight_layout()
+    fig.legend(h + h2[-1:], l + l2[-1:], frameon=False, loc="upper center", ncol=5, fontsize=7,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     _save(fig, paths, "fig11_cgs", tiff=True)
