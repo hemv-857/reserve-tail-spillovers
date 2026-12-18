@@ -97,6 +97,7 @@ def numbers(cfg: dict, paths: Paths) -> dict[str, str]:
             out[f"st{METH[k]}Tci{w}"] = _n(r[f"TCI_{k}"])
         out[f"stZ{w}"] = f(r["z_offset_mean"], 2)
         out[f"stCfEmp{w}"] = _n(r["closed_form_GITSI_empirical_z"])
+        out[f"stOffShare{w}"] = _n(100 * r["GITSI_offset_only"] / r["GITSI_uncentred"]) if r["GITSI_uncentred"] > 0 else "--"
     ep = pd.read_csv(T / "centring_episodes.csv")
     for _, r in ep.iterrows():
         tag = f"ep{METH[r['index']]}{EP[r['episode']]}"
@@ -116,22 +117,29 @@ def numbers(cfg: dict, paths: Paths) -> dict[str, str]:
         rb = pd.read_csv(rbf)
         words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
         out["robSpecs"] = words[rb["spec"].nunique()]
-        for m in ("centred", "uncentred"):
+        for m in ("centred", "uncentred", "hit"):
             for e, tag in EP.items():
                 sub = rb[(rb["index"] == m) & (rb["episode"] == e)]
                 pos = int(((sub["diff"] > 0) & (sub["p_holm"] < 0.05)).sum())
+                neg = int(((sub["diff"] < 0) & (sub["p_holm"] < 0.05)).sum())
                 out[f"rob{METH[m]}Pos{tag}"] = words[pos]
+                out[f"rob{METH[m]}Neg{tag}"] = words[neg]
         cen = rb[(rb["index"] == "centred") & (rb["episode"] == "westasia_2026")]
         out["robCenWestasiaMin"] = _n(cen["diff"].min())
         out["robCenWestasiaMax"] = _n(cen["diff"].max())
         out["robCenWestasiaHolmMax"] = fp(cen["p_holm"].max())
-        tp = rb[(rb["index"] == "centred") & (rb["episode"] == "taper_2013") & (rb["spec"].str.startswith("Window 2"))]
+        tp = rb[(rb["index"] == "centred") & (rb["episode"] == "taper_2013") & (rb["spec"] == "Window 250")]
         out["robCenTaperLong"] = _n(tp["diff"].iloc[0]) if len(tp) else "--"
+        ts = rb[(rb["index"] == "centred") & (rb["episode"] == "taper_2013") & (rb["spec"] == "Window 150")]
+        out["robCenTaperShort"] = _n(ts["diff"].iloc[0]) if len(ts) else "--"
+        ws = rb[(rb["index"] == "centred") & (rb["episode"] == "westasia_2026") & (rb["spec"] == "Window 150")]
+        out["robCenWestasiaShort"] = _n(ws["diff"].iloc[0]) if len(ws) else "--"
     bl = pd.read_csv(T / "centring_gitsi_on_buffer.csv")
     for _, r in bl.iterrows():
         tag = f"buf{METH[r['index']]}{BW[r['buffer']]}"
         out[tag] = f(r["slope"], 2)
         out[tag + "P"] = fp(r["p"])
+        out[tag + "Se"] = f(r["se_hac"], 2)
     return out
 
 
@@ -261,6 +269,10 @@ def ext_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
             out[f"cgsStCfEmp{w}"] = _n(g.loc[t, "closed_form_TCI_empirical_z"])
             out[f"cgsStZ{w}"] = f(g.loc[t, "z_offset_mean"], 2)
         out["cgsStCenMin"], out["cgsStCenMax"] = _n(st["TCI_centred"].min()), _n(st["TCI_centred"].max())
+        for t, w in ((0.05, "Five"), (0.95, "NinetyFive")):
+            # full-sample tail excess of the uncentred TCI over its own median, and the uncentred-minus-centred gap
+            out[f"cgsStExcessUnc{w}"] = _n(g.loc[t, "TCI_uncentred"] - g.loc[0.5, "TCI_uncentred"])
+            out[f"cgsStGapUncCen{w}"] = _n(g.loc[t, "TCI_uncentred"] - g.loc[t, "TCI_centred"])
         for t, w in (("0.05", "Five"), ("0.50", "Fifty"), ("0.95", "NinetyFive")):
             for k in ("uncentred", "centred", "hit", "offset_only"):
                 out[f"cgsRoll{METH[k]}{w}"] = _n(cs[f"mean_TCI_{k}_{t}"])
@@ -314,6 +326,14 @@ def ext_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
         out["bcRmseRatioMax"] = _pct((c["rmse_bc"] / c["rmse_est"]).max())
         out["bcCoverBasicMin"], out["bcCoverBasicMax"] = _pct(c["cover_basic"].min()), _pct(c["cover_basic"].max())
         out["bcCoverPctMin"], out["bcCoverPctMax"] = _pct(c["cover_pct"].min()), _pct(c["cover_pct"].max())
+        # Monte Carlo standard error of a coverage rate (percentage points), over the centred designs
+        se = 100 * np.sqrt(c["cover_basic"] * (1 - c["cover_basic"]) / c["reps"])
+        out["bcCoverSeMin"], out["bcCoverSeMax"] = _n(se.min()), _n(se.max())
+        h = b[b["method"] == "hit"]
+        if len(h):
+            out["bcHitCoverBasicMin"], out["bcHitCoverBasicMax"] = _pct(h["cover_basic"].min()), _pct(h["cover_basic"].max())
+            out["bcHitRmseRatioMin"] = _pct((h["rmse_bc"] / h["rmse_est"]).min())
+            out["bcHitRmseRatioMax"] = _pct((h["rmse_bc"] / h["rmse_est"]).max())
     fa = T / "ext_bias_rolling.csv"
     if fa.exists():
         ra = pd.read_csv(fa)
@@ -325,26 +345,33 @@ def ext_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
                 rr = ep[(ep["index"] == col) & (ep["episode"] == e2)].iloc[0]
                 out[f"bcEp{tag}{et}"] = ("+" if round(rr["diff"], 1) > 0 else "") + _n(rr["diff"])
                 out[f"bcEp{tag}{et}Holm"] = fp(rr["p_holm"])
+                out[f"bcEp{tag}{et}Se"] = _n(rr["se_hac"])
             out[f"bcEpBase{tag}"] = _n(ep[ep["index"] == col]["baseline_mean"].iloc[0])
         # windows in the 2026 episode whose bias-corrected interval lies wholly above the calm-period mean
         base = float(ep[ep["index"] == "bc_centred"]["baseline_mean"].iloc[0])
         d = pd.to_datetime(ra["date"])
         w26 = ra[d >= pd.Timestamp(cfg["episodes"]["westasia_2026"]["start"])]
         out["bcAppWestasiaAbove"] = _pct((w26["basic_lo_centred"] > base).mean()) if len(w26) else "--"
+        out["bcAppSdEst"], out["bcAppSdBc"] = _n(ra["est_centred"].std()), _n(ra["bc_centred"].std())
+        out["bcAppZeroEst"] = str(int((ra["bc_centred"] <= 0).sum()))
+        out["bcAppZeroLo"] = str(int((ra["basic_lo_centred"] <= 0).sum()))
     return out
 
 
 def table_bias(cfg: dict, paths: Paths) -> str:
-    b = pd.read_csv(paths.tables / "ext_bias_sim.csv")
-    b = b[b["method"] == "centred"]
-    lines = ["\\begin{tabular}{llrrrrrrr}", "\\toprule",
-             "Innovations & $s$ & True & Estimate & Bias-corrected & RMSE & RMSE (b.c.) & Basic & Percentile \\\\",
+    b0 = pd.read_csv(paths.tables / "ext_bias_sim.csv")
+    lines = ["\\begin{tabular}{lllrrrrrrr}", "\\toprule",
+             "Index & Innovations & $s$ & True & Estimate & Bias-corrected & RMSE & RMSE (b.c.) & Basic & Percentile \\\\",
              "\\midrule"]
-    for k, (d, lab) in enumerate((("gauss", "Gaussian"), ("t", "Student-$t$"))):
+    k = 0
+    for meth, mlab in (("centred", "Centred"), ("hit", "Hit-based")):
+      b = b0[b0["method"] == meth]
+      for d, lab in (("gauss", "Gaussian"), ("t", "Student-$t$")):
         if k:
             lines.append("\\midrule")
+        k += 1
         for j, (_, r) in enumerate(b[b["dist"] == d].sort_values("s").iterrows()):
-            lines.append(f"{lab if j == 0 else ''} & {r['s']:g} & {_n(r['true'])} & {_n(r['mean_est'])} & "
+            lines.append(f"{mlab if j == 0 else ''} & {lab if j == 0 else ''} & {r['s']:g} & {_n(r['true'])} & {_n(r['mean_est'])} & "
                          f"{_n(r['mean_bc'])} & {_n(r['rmse_est'])} & {_n(r['rmse_bc'])} & "
                          f"{_pct(r['cover_basic'])} & {_pct(r['cover_pct'])} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]

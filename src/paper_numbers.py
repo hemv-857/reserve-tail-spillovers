@@ -212,8 +212,6 @@ def key_numbers(cfg: dict, paths: Paths) -> dict[str, str]:
             n[f"roll{EW[r.episode]}{tag}"], n[f"roll{EW[r.episode]}{tag}P"] = num(r["diff"], 1), pv(r.p)
             if r.spec == "centred residuals":
                 n["rollCentredBase"] = num(r.baseline_mean, 1)
-    for t in ("Ninety", "NinetyNine"):
-        pass
     for pre, tag in (("1 ", "Weekly"), ("2 ", "Sameday"), ("14", "Yahoo"), ("10a", "Preit"), ("11", "Fut"), ("13", "Indiavix")):
         rk(pre, "g_brentxB1(0.95)", f"rob{tag}gBrentBone")
         rk(pre, "g_brentxB4(0.95)", f"rob{tag}gBrentBfour")

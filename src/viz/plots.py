@@ -1,4 +1,4 @@
-"""Figures 1-6. Colour-blind-safe (Okabe-Ito), grayscale-friendly (line styles + markers), PDF + PNG output."""
+"""Conference Figures 1-6 and journal Figures 1-5 (fig7-fig11). Colour-blind-safe (Okabe-Ito), grayscale-friendly (line styles + markers), PDF + PNG output."""
 from __future__ import annotations
 
 import matplotlib
@@ -8,7 +8,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from src.utils import Paths  # noqa: E402
+import io  # noqa: E402
+
+from PIL import Image  # noqa: E402
+
+from src.utils import ROOT, Paths  # noqa: E402
 
 OI = ["#000000", "#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#F0E442"]
 LS = ["-", "--", "-.", ":"]
@@ -20,11 +24,20 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.titlesize": 9
 
 
 def _save(fig, paths: Paths, name: str, tiff: bool = False) -> None:
-    for d in (paths.figures, paths.paper_figures):
+    dirs = [paths.figures, paths.paper_figures]
+    journal = ROOT / "paper_journal" / "figures"
+    if tiff and not paths.synthetic:
+        journal.mkdir(parents=True, exist_ok=True)
+        dirs.append(journal)
+    for d in dirs:
         fig.savefig(d / f"{name}.pdf")
     fig.savefig(paths.figures / f"{name}.png", dpi=150)
-    if tiff:  # journal artwork (ASMBI): 600 dpi TIFF, LZW-compressed
-        fig.savefig(paths.figures / f"{name}.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+    if tiff:  # journal artwork (ASMBI): 600 dpi TIFF, LZW-compressed, RGB without an alpha channel
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=600, facecolor="white")
+        img = Image.open(buf).convert("RGB")
+        for d in [paths.figures] + ([journal] if journal in dirs else []):
+            img.save(d / f"{name}.tif", compression="tiff_lzw", dpi=(600, 600))
     plt.close(fig)
 
 
@@ -231,7 +244,7 @@ def fig7_centring_sim(cfg: dict, paths: Paths) -> None:
                 g = sub[sub["method"] == m].sort_values("s")
                 ax.plot(g["s"], g["GITSI_mean"], color=col, ls=ls, marker=mk, ms=3.5, lw=1.1, label=lab)
             t0 = sub.drop_duplicates("s").sort_values("s")
-            ax.plot(t0["s"], t0["true_GITSI"], color="0.6", lw=2.2, label="Linear population value")
+            ax.plot(t0["s"], t0["true_GITSI"], color="k", ls="-", lw=2.2, label="Linear population value")
             ax.set_title(f"{'Gaussian' if d == 'gauss' else 'Student-t (tail-dependent)'}, T = {T}",
                          loc="left")
             if i == len(dists) - 1:
@@ -261,10 +274,7 @@ def fig8_centring_rolling(cfg: dict, paths: Paths) -> None:
             ax.plot(r["date"], r[f"GITSI_{m}"], color=col, ls=ls, lw=0.9, label=lab)
         _shade(ax, cfg, end, hatch=True)
         ax.set_ylabel(f"GITSI({tt:.2f}) (%)")
-        ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, ncol=2, fontsize=7,
-                  loc="upper left")
-    axes[0].set_title("Uncentred index and the value implied by the offset alone", loc="left")
-    axes[1].set_title("Indices without the offset", loc="left")
+        ax.legend(frameon=False, ncol=2, fontsize=7, loc="lower left", bbox_to_anchor=(0.0, 1.0))
     fig.tight_layout()
     _save(fig, paths, "fig8_centring_rolling", tiff=True)
 
@@ -279,13 +289,12 @@ def fig9_bias_rolling(cfg: dict, paths: Paths) -> None:
     fig, ax = plt.subplots(figsize=(6.5, 2.8))
     ax.plot(r["date"], r["est_centred"], color=OI[4], ls=LS[1], lw=0.8, label="Centred (estimate)")
     ax.plot(r["date"], r["bc_centred"], color=OI[0], ls=LS[0], lw=1.0, label="Bias-corrected")
-    ax.plot(r["date"], r["basic_lo_centred"], color="0.45", ls=LS[3], lw=0.7, label="90% bootstrap interval")
-    ax.plot(r["date"], r["basic_hi_centred"], color="0.45", ls=LS[3], lw=0.7)
+    ax.plot(r["date"], r["basic_lo_centred"], color="k", ls=LS[3], lw=0.7, label="90% bootstrap interval")
+    ax.plot(r["date"], r["basic_hi_centred"], color="k", ls=LS[3], lw=0.7)
     _shade(ax, cfg, r["date"].max(), hatch=True)
     ax.set_ylabel(f"GITSI({tt:.2f}) (%)")
     ax.set_ylim(bottom=0)
-    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, ncol=3, fontsize=7,
-              loc="upper left")
+    ax.legend(frameon=False, ncol=3, fontsize=7, loc="lower left", bbox_to_anchor=(0.0, 1.0))
     fig.tight_layout()
     _save(fig, paths, "fig9_bias_rolling", tiff=True)
 
@@ -304,7 +313,7 @@ def fig10_tail_sim(cfg: dict, paths: Paths) -> None:
             col, ls, mk, lab = METHOD_STYLE[m]
             g = a[(a["T"] == T) & (a["method"] == m)].sort_values("lambda_upper")
             ax.plot(g["lambda_upper"], g["upper_minus_lower"], color=col, ls=ls, marker=mk, ms=3.5, lw=1.1, label=lab)
-        ax.axhline(0, color="0.6", lw=0.6)
+        ax.axhline(0, color="k", ls=LS[3], lw=0.6)
         ax.set_title(f"T = {T}", loc="left")
         ax.set_xlabel("Upper-tail dependence coefficient")
         if j == 0:
@@ -335,8 +344,9 @@ def fig11_cgs(cfg: dict, paths: Paths) -> None:
     for m in ("uncentred", "offset_only", "centred"):
         col, ls, _, lab = METHOD_STYLE[m]
         ax.plot(r95["date"], r95[f"TCI_{m}"], color=col, ls=ls, lw=0.8, label=lab)
-    ax.plot(r50["date"], r50["TCI_centred"], color="0.6", ls="-", lw=0.8, label="Median (any matrix)")
+    ax.plot(r50["date"], r50["TCI_centred"], color="k", ls="-", lw=0.6, label="Median (centred)")
     ax.set_title("Rolling 200-day windows, quantile 0.95", loc="left")
+    ax.set_xlabel("Window end date")
     h, l = axes[0].get_legend_handles_labels()
     h2, l2 = ax.get_legend_handles_labels()
     fig.legend(h + h2[-1:], l + l2[-1:], frameon=False, loc="lower center", ncol=5, fontsize=7,

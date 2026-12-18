@@ -28,7 +28,7 @@
    implementation); Urjasz (2026) argues this can overstate tail spillover. The planned cross-check against the R
    package `ConnectednessApproach` was not run (R unavailable); validation relies on closed-form and simulation tests.
    Rolling windows of 200 days give few tail observations per window, so tail indices are noisy.
-10. **The 2026 episode is short and ongoing.** It runs from 28 Feb 2026 to the end of the sample (Nov 2026), and the
+10. **The 2026 episode is short and ongoing.** It runs from 28 Feb 2026 to the end of the sample (9 Dec 2026; end date fixed in config on 18 Dec 2026), and the
     latest buffer data available on any day are one to two months old.
 10b. **The nulls are wide.** The P2 intervals exclude only dampening about as large as the tail slope (VIX) or
     several times larger (Brent); P3 has little power because the two buffers' z-scores correlate 0.95.
@@ -36,5 +36,5 @@
     robustness) are many; only the pre-registered families P1-P4 carry Holm-adjusted inference.
 12. **External validity.** One country, one policy regime (managed float with heavy intervention); results need not
     carry over to other emerging markets or to India after 2026. The planned peer-country panel was not run.
-13. **Conference format unknown.** The QRD 2027 call for papers could not be found online; length and template must be
-    checked before submission.
+13. **Conference format.** The QRD 2027 call for papers could not be found online; the authors confirmed on 16 Dec 2026
+    that QRD 2027 is presentation-only (no proceedings). Length and template must still be checked.

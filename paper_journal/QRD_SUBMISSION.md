@@ -4,12 +4,12 @@ Form: https://qrdconference.com/paper-submit.php. Deadline 20 December 2026.
 
 **Title:** Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets
 
-**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (21 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
+**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (23 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
 (if the form takes only one PDF, merge the two files).
 
-**Abstract (240 words; limit 300):**
+**Abstract (limit 300 words; see main.tex for the current text):**
 
-Quantile connectedness is widely used to ask whether shocks spread across markets differently on bad days. It applies a variance decomposition to a quantile vector autoregression, and many applications feed that decomposition the uncentred second-moment matrix of the quantile residuals. Away from the median these residuals do not average zero, so the matrix carries a rank-one term made of the residual means, which the decomposition reads as a shock common to every variable. We give its effect in closed form: six unconnected variables with Gaussian shocks show total connectedness of 72.7% at the 5% and 95% quantiles and zero at the median, exactly at every horizon when dynamics run through own lags only. Simulations show that the uncentred index barely responds to true dependence; that centring restores the response but leaves an upward bias in short windows, which a block-bootstrap correction roughly halves; and that only an index built from the correlation of quantile hits detects dependence confined to one tail. Re-estimating a published study of interest-rate swaps, centring removes its tail U-shape and changes the leading transmitter in about half of the rolling windows. For global spillovers to Indian markets over 2010–2026, the residual means account for 94% of the uncentred tail index; after centring, the 2026 West Asia oil shock is the one stress episode with a robust rise in tail spillovers. Researchers should centre the residuals, or at least report the offset-only benchmark, before interpreting tail connectedness.
+Quantile connectedness is widely used to ask whether shocks spread across markets differently on bad days. It applies a variance decomposition to a quantile vector autoregression, often fed the uncentred second-moment matrix of the quantile residuals. Away from the median these residuals do not average zero, so the matrix carries a rank-one term of residual means, which the decomposition reads as a shock common to every variable. We give its effect in closed form: six unconnected variables with Gaussian shocks show total connectedness of 72.7% at the 5% and 95% quantiles and zero at the median, exactly at every horizon when dynamics run through own lags only. Simulations show that the uncentred index barely responds to true dependence; that centring restores the response but leaves an upward bias in short windows, which a block-bootstrap correction roughly halves for the centred index; and that only an index built on quantile-hit correlations detects dependence confined to one tail. Re-estimating a published study of interest-rate swaps, centring removes its tail U-shape and changes the leading transmitter in about half the rolling windows. For global spillovers to Indian markets over 2010–2026, the residual means account on average for 94% of the uncentred tail index. After centring, tail spillovers rose during the 2026 West Asia oil shock in every specification, and less consistently during the 2013 taper tantrum and, on the hit-based index, the COVID-19 shock. Researchers should centre the residuals, or at least report the offset-only benchmark, before interpreting tail connectedness.
 
 **Keywords (3-6):** quantile vector autoregression; spillover index; tail risk; variance decomposition; emerging markets
 
@@ -23,7 +23,7 @@ Quantile connectedness is widely used to ask whether shocks spread across market
 spillovers, how large are they, and do conclusions about global-to-India tail spillovers change once they are
 removed?
 
-**Code:** https://github.com/hemv-857/reserve-tail-spillovers (make public before submitting)
+**Code:** https://github.com/hemv-857/reserve-tail-spillovers
 **Data availability:** Public sources: FRED (VIXCLS, DGS10, DTWEXBGS, DCOILBRENTEU, DEXINUS), Yahoo Finance
 (^NSEI, ^INDIAVIX), IMF IRFCL and IMTS APIs, World Bank QEDS. Retrieval dates and SHA-256 hashes in
 `data/MANIFEST.csv`. Licences: public-domain or free-to-use statistical data; Yahoo Finance data subject to
@@ -47,7 +47,7 @@ reproduced.
 **Authors:** Hemang Varshney and Nishant Sharma (enter both on the form; choose the presenting author).
 
 **Still to fill in before submitting:** both authors' affiliations, emails and ORCIDs, the corresponding author, and the Zenodo DOI
-(title page, data availability statement and reference 16 of `main.tex`).
+(title page, data availability statement and the replication-package reference (replication2026) of `main.tex`).
 
 ## Data release plan (for the data availability statement)
 

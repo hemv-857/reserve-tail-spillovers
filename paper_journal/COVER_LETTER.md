@@ -22,8 +22,10 @@ The manuscript:
   hit-correlation matrix detects dependence confined to one tail;
 - re-estimates a published study of interest-rate swaps (Chatziantoniou, Gabauer and Stenfors, 2021), whose tail
   U-shape disappears once the residuals are centred;
-- revisits global spillovers to Indian markets over 2010–2026, where the 2026 oil shock is the only stress episode
-  with a robust rise in tail spillovers after correction.
+- revisits global spillovers to Indian markets over 2010–2026, where, once the residuals are centred, tail
+  spillovers rose during the 2026 oil shock in every specification tried; the 2013 taper tantrum shows a rise in
+  most specifications and the COVID-19 shock on a hit-based index, and the paper reports all episodes rather
+  than a single one.
 
 **Relation to recent work.** Urjasz (2026, SSRN working paper) identified the same rank-one term
 and showed that centring removes the tail U-shape on the datasets distributed with the package. Our paper is

@@ -16,11 +16,22 @@ def design(df: pd.DataFrame, xcols: list[str]) -> np.ndarray:
     return np.column_stack([np.ones(len(df)), df[xcols].to_numpy(dtype=float)])
 
 
+# Fits that stopped at the iteration limit, counted per process so that non-convergence is visible
+# (statsmodels warns once per fit; the warnings are captured rather than printed for every window).
+FIT_STATS = {"fits": 0, "iteration_limit": 0}
+
+
 def fit_qr(y: np.ndarray, X: np.ndarray, tau: float) -> np.ndarray:
-    """Koenker-Bassett quantile regression coefficients (statsmodels IRLS)."""
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", (ConvergenceWarning, IterationLimitWarning, RuntimeWarning))
-        return QuantReg(y, X).fit(q=tau, max_iter=MAX_ITER, p_tol=P_TOL).params
+    """Koenker-Bassett quantile regression coefficients (statsmodels IRLS, at most MAX_ITER iterations,
+    relative tolerance P_TOL). Fits that reach the iteration limit are counted in FIT_STATS."""
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", (ConvergenceWarning, IterationLimitWarning))
+        warnings.simplefilter("ignore", RuntimeWarning)
+        beta = QuantReg(y, X).fit(q=tau, max_iter=MAX_ITER, p_tol=P_TOL).params
+    FIT_STATS["fits"] += 1
+    if any(issubclass(w.category, (ConvergenceWarning, IterationLimitWarning)) for w in caught):
+        FIT_STATS["iteration_limit"] += 1
+    return beta
 
 
 def fit_qr_kernel(y: np.ndarray, X: np.ndarray, tau: float) -> tuple[np.ndarray, np.ndarray]:

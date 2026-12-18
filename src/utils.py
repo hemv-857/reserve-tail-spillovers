@@ -91,11 +91,11 @@ def rng(cfg: dict[str, Any], offset: int = 0) -> np.random.Generator:
 
 
 def file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
+    """SHA-256 of a raw text file with line endings normalised to LF, so the hash is the same on Windows
+    (where pandas writes CRLF) and on Linux/macOS or in a git checkout (LF)."""
     with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        data = fh.read()
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 def update_manifest(paths: Paths, name: str, file: Path, source: str, schema: str, note: str = "") -> None:
@@ -116,7 +116,7 @@ def update_manifest(paths: Paths, name: str, file: Path, source: str, schema: st
         m = pd.concat([m, pd.DataFrame([row]).astype(str)], ignore_index=True)
     else:
         m = pd.DataFrame([row])
-    m.sort_values("name").to_csv(paths.manifest, index=False)
+    m.sort_values("name").to_csv(paths.manifest, index=False, lineterminator="\n")
 
 
 def holm(pvals: list[float] | np.ndarray) -> np.ndarray:

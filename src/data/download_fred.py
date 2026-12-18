@@ -98,6 +98,10 @@ def download_all(cfg: dict, paths: Paths, only: list[str] | None = None) -> dict
                                 f"{df['date'].min().date()} to {df['date'].max().date()}")
                 log.info("%s: %s %s ok (%d rows, %.1fs)", name, src["type"], src["id"], len(df), time.time() - t0)
                 used[name] = f"{src['type']}:{src['id']}"
+                primary = spec["sources"][0]
+                if src is not primary:
+                    log.warning("%s: FALLBACK SOURCE USED (%s:%s instead of %s:%s); results will differ from the "
+                                "committed ones", name, src["type"], src["id"], primary["type"], primary["id"])
                 break
             except Exception as exc:  # noqa: BLE001 - every failure is logged and the next source tried
                 log.warning("%s: %s %s failed: %s", name, src["type"], src["id"], str(exc)[:160])

@@ -185,7 +185,7 @@ episodes:
   em_2018: {label: "EM sell-off 2018", start: "2018-04-01", end: "2018-12-31"}
   covid_2020: {label: "COVID shock", start: "2020-02-20", end: "2020-04-30"}
   fed_2022: {label: "Fed tightening / Russia-Ukraine", start: "2022-02-24", end: "2022-10-31"}
-  westasia_2026: {label: "West Asia / oil shock", start: "2026-02-28", end: "latest"}
+  westasia_2026: {label: "West Asia / oil shock", start: "2026-02-28", end: "2026-12-09"}   # fixed 18 Dec 2026 at the sample end (was "latest"; identical results)
 
 # Fed H.10 broad-index currency weights (percent, by year); used to strip INR's own share from DTWEXBGS
 fed_weights:

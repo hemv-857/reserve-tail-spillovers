@@ -173,3 +173,23 @@ tests/test_centring.py). (7) `software/centred_qconnect.py`, a single-file imple
 pipeline). (8) ASMBI artwork: journal figures exported as 600 dpi LZW TIFF, episode shading as hatching (no
 tints). With the bias correction the 2013 episode is no longer significant; the text now says 2026 is the one
 episode that survives every check.
+
+**D28 (18 Dec) - Changes after the pre-submission referee report (17 Dec).** Every number in the report was
+checked against the committed result files and raw data; all reproduce except the "82% / 80%" share in item M7
+(the offset-only benchmark exceeds both the uncentred tail-minus-median excess and the uncentred-minus-centred
+gap, so the text now says it accounts for all of the excess). Two report items were partly wrong: the README did
+mention `paper_journal/` (not `make journal`), and the analysis plan and episode dates are dated 4 Dec 2026 in the
+authors' private development history (commits fbdfd87 and e9b721e), not absent. Changes: (1) the claim that 2026
+is "the one" robust episode is replaced by the full pattern across indices, specifications and systems (2013
+taper and, on the hit-based index, COVID-19 also rise); (2) the zero floor of the bias correction is stated in
+the text and the Table 2 caption, Table 2 now shows the hit-based rows, Monte Carlo standard errors are given, and
+the bias-corrected episode tests report standard errors and the hit-based results (no re-run; 100 reps x 49 draws
+kept); (3) the simulation design is written as equations matching `dgp_matrices`; (4) "record fall of the rupee"
+-> weakest levels on record; reserve wording quantified; buffer slopes with standard errors; (5) data
+availability statement rewritten from the manifest (India VIX added, IMTS/QEDS dropped); manifest hashes now
+normalise line endings (`file_sha256`) and were recomputed; fallback sources are logged loudly; (6) the
+re-analysis no longer attributes the five-day step to the original study; (7) only the uncentred episode test is
+described as pre-registered, the rest as exploratory; the 2026 episode end is fixed at 2026-12-09 (identical
+results); (8) one theorem counter (Corollary 1, Propositions 2-3, Corollary 4); bibliography fields corrected;
+supplement captions completed; journal figures: legends above the axes, black reference lines, RGB TIFFs written
+to paper_journal/figures by the code; (9) tests for the zero floor, IRLS vs exact LP, and the hash.

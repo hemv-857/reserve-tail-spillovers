@@ -9,9 +9,8 @@
   insurance, management and production; "new results which solve real-life problems" and "new methods for
   solving such problems". Two independent referees.
 - **Originality:** must not have been published elsewhere. **Preprints are allowed** (can be posted at any
-  time). **Open question:** does QRD 2027 publish full papers in proceedings? If so, the journal version must
-  be substantially different (the centring result below helps) or the conference version should be an
-  extended abstract only. Ask the QRD organisers before 20 Dec.
+  time). **Resolved 16 Dec 2026:** QRD 2027 is presentation-only and publishes no proceedings (authors), so there
+  is no prior-publication conflict.
 - **Free Format first submission:** any consistent reference style; editable source; figures and tables with
   legends. LaTeX users: Wiley New Journal Design (NJD) template recommended.
 - **Title page:** full title; short title <= 70 characters; all authors, affiliations, emails; corresponding
@@ -19,7 +18,7 @@
 - **Statements:** data availability (with repository link), funding, conflict of interest; others
   (ethics, consent, trials) are not applicable here.
 - **Abstract:** <= 250 words, no citations, readable by a multidisciplinary audience: context, background,
-  main result, implications, broader perspective. **Keywords:** at most 5 (current paper has 6).
+  main result, implications, broader perspective. **Keywords:** at most 5 (journal paper has 5).
 - **References (final version):** numbered in order of appearance, superscript Arabic numerals (AMA style).
   Current paper uses author-year (natbib); switch at revision, or now via the NJD template.
 - **Tables:** on separate pages after the reference list (non-LaTeX rule; also safe for LaTeX).

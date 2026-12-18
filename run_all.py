@@ -10,8 +10,8 @@ Stages (default: all, in order): tests data build analysis robustness figures ta
   centring   journal version: offset term in uncentred quantile connectedness (closed form, Monte Carlo, application)
   extensions journal version: bootstrap bias correction, tail-only dependence, CGS (2021) re-analysis, rankings,
              larger and weekly systems
-  figures    Figures 1-6
-  tables     Tables 1-7 + macros.tex with every number quoted in the paper
+  figures    conference Figures 1-6 and journal Figures 1-5 (fig7-fig11)
+  tables     conference Tables 1-7 + macros.tex (journal tables and macros: python -m src.paper_numbers_journal)
   paper      pdflatex + bibtex of paper/main.tex -> paper/Varshney_Sharma_2026_Reserves_Tail_Spillovers_India.pdf
 """
 from __future__ import annotations

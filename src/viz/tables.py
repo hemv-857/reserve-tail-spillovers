@@ -1,4 +1,4 @@
-"""LaTeX (booktabs) writers for Tables 1-7 and the macro file holding every number quoted in the text."""
+"""LaTeX (booktabs) writers for conference Tables 1-7 and the macro file holding every number quoted in the text."""
 from __future__ import annotations
 
 import json

@@ -25,7 +25,7 @@
 
 \section*{Appendix S1. The closed form with variable-specific offsets}
 
-Keep the assumptions of Proposition~1 in the main text ($\Phi_l=0$, $P=I$, scales $\sigma_i$) but let each variable have its own standardised offset $z_i$, so $m_i=-\sigma_i z_i$. Write $q_i=z_i^2/(1+z_i^2)\in[0,1)$.
+Keep the assumptions of Proposition~2 in the main text ($\Phi_l=0$, $P=I$, scales $\sigma_i$) but let each variable have its own standardised offset $z_i$, so $m_i=-\sigma_i z_i$. Write $q_i=z_i^2/(1+z_i^2)\in[0,1)$.
 
 \begin{proposition}\label{prop:het}
 The uncentred generalised forecast-error variance decomposition is, for every horizon,
@@ -39,11 +39,13 @@ The uncentred generalised forecast-error variance decomposition is, for every ho
 With $\Phi_l=0$ only $A_0=I$ is non-zero, so $\theta_{ij}=\Sigma_{ij}^2/(\Sigma_{ii}\Sigma_{jj})$. Here $\Sigma_{ij}=\sigma_i\sigma_j z_i z_j$ for $i\neq j$ and $\Sigma_{ii}=\sigma_i^2(1+z_i^2)$, so $\theta_{ij}=z_i^2z_j^2/\{(1+z_i^2)(1+z_j^2)\}=q_iq_j$ and $\theta_{ii}=1$. Row $i$ sums to $1+q_i\sum_{k\neq i}q_k$.
 \end{proof}
 
-\paragraph{Diagonal dynamics.} If every $\Phi_l$ is diagonal, so that each variable depends only on its own lags, every $A_h$ is diagonal with entries $a_{i,h}$. Then $e_i'A_h\Sigma e_j=a_{i,h}\Sigma_{ij}$ and $e_i'A_h\Sigma A_h'e_i=a_{i,h}^2\Sigma_{ii}$, and the factor $\sum_h a_{i,h}^2$ cancels between numerator and denominator of the decomposition, leaving $\theta_{ij}=\Sigma_{ij}^2/(\Sigma_{ii}\Sigma_{jj})$ at every horizon. Proposition~S1, and Propositions~1 and~2 of the main text, therefore hold exactly for any VAR($p$) with own-lag dynamics only (Corollary~2 of the main text).
+\paragraph{Diagonal dynamics.} If every $\Phi_l$ is diagonal, so that each variable depends only on its own lags, every $A_h$ is diagonal with entries $a_{i,h}$. Then $e_i'A_h\Sigma e_j=a_{i,h}\Sigma_{ij}$ and $e_i'A_h\Sigma A_h'e_i=a_{i,h}^2\Sigma_{ii}$, and the factor $\sum_h a_{i,h}^2$ cancels between numerator and denominator of the decomposition, leaving $\theta_{ij}=\Sigma_{ij}^2/(\Sigma_{ii}\Sigma_{jj})$ at every horizon. Proposition~S1, and Propositions~2 and~3 of the main text, therefore hold exactly for any VAR($p$) with own-lag dynamics only (Corollary~4 of the main text).
 
-Three implications follow. (i) A variable with a larger offset both receives and sends more spurious spillover, so the spurious network is not uniform: its directional pattern follows the ranking of $|z_i|$, which depends on the tail shape of each variable. (ii) With $q_i=q$ for all $i$ the formula reduces to Proposition~1, with $r=q^2$. (iii) The offset-only benchmark used in the main text equals this formula evaluated at the estimated offsets and variances. A unit test in the replication package checks the formula against the numerical decomposition.
+Three implications follow. (i) A variable with a larger offset both receives and sends more spurious spillover, so the spurious network is not uniform: its directional pattern follows the ranking of $|z_i|$, which depends on the tail shape of each variable. (ii) With $q_i=q$ for all $i$ the formula reduces to Proposition~2, with $r=q^2$. (iii) The offset-only benchmark used in the main text equals this formula evaluated at the estimated offsets and variances. A unit test in the replication package checks the formula against the numerical decomposition.
 
 \section*{Supporting tables}
+
+Tables~S1 and~S2 repeat Table~1 of the main text at $\tau=0.90$ and at the median. Table~S3 repeats the episode tests of Table~4 with 150- and 250-day windows, a two-day step and a VAR(2), for the uncentred, centred and hit-based indices; with centred residuals the 2026 increase is significant in \robCenPosWestasia{} of the \robSpecs{} specifications and the 2013 increase in \robCenPosTaper; on the hit-based index the 2013, COVID-19 and 2026 increases are significant in all \robSpecs{} and the 2022 effect is negative and significant in \robHitNegFed; on the uncentred index the 2013 increase is significant in \robUncPosTaper{} and the 2026 increase in \robUncPosWestasia. Table~S4 gives the same tests in a seven-variable system and with weekly data; in the seven-variable system \sysSevenCenPos{} of the five centred episode effects are positive and significant, and with weekly data \sysWeeklyCenPos{} are significant, with the COVID-19 effect the largest. Table~S5 reports the full-sample re-analysis of the swap-rate study discussed in Section~6 of the main text.
 
 \begin{table}[h]
 \caption{Monte Carlo: mean source-to-target index (\%) at $\tau=0.90$. Design as in Table~1 of the main text; \simReps{} replications per cell. Closed form (Gaussian): \cfGitsiNinety\%.}
@@ -58,21 +60,24 @@ Three implications follow. (i) A variable with a larger offset both receives and
 \end{table}
 
 \begin{table}[h]
-\caption{Rolling GITSI($\tau=0.95$) under alternative specifications: mean of the rolling index and episode mean minus non-episode mean (percentage points). Newey--West errors with lags equal to window length divided by step; Holm correction within each specification and index. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
+\caption{Rolling GITSI($\tau=0.95$) under alternative specifications: mean of the rolling index and episode mean minus non-episode mean (percentage points). Newey--West errors with lags equal to window length divided by step (40, 30, 50, 100 and 40 lags for the main specification, 150- and 250-day windows, a two-day step and the VAR(2)); Holm correction within each specification and index. Windows are assigned to episodes by their end date. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
 \centering
 \adjustbox{max width=\textwidth}{\input{tables/table_robust.tex}}
 \end{table}
 
 \begin{table}[h]
-\caption{Rolling GITSI($\tau=0.95$) in two further systems: seven variables (India VIX added as a third Indian variable; \sysSevenWindow-day windows, \sysSevenN{} days) and weekly data (\sysWeeklyWindow-week windows moved one week at a time, \sysWeeklyN{} weeks). Mean of the rolling index and episode mean minus non-episode mean (percentage points); Newey--West errors with lags equal to window length divided by step; Holm correction within each system and index. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
+\caption{Rolling GITSI($\tau=0.95$) in two further systems, both QVAR(1) with $H=10$. Seven variables: the daily system of the main text with India VIX (Yahoo Finance, ticker \texttt{\^{}INDIAVIX}) added as a third Indian variable, entered as its daily change so that a rise is stress; \sysSevenWindow-day windows moved five days at a time, \sysSevenN{} days, 40 Newey--West lags. Weekly: the six variables of the main text sampled on the last Indian trading day of each week ending on Friday (series older than 10 days at that date treated as missing), differenced week on week; \sysWeeklyWindow-week windows moved one week at a time, \sysWeeklyN{} weeks, 104 Newey--West lags. Mean of the rolling index and episode mean minus non-episode mean (percentage points); Holm correction within each system and index; windows assigned to episodes by their end date. $^{*}$, $^{**}$, $^{***}$: Holm $p<0.10$, $0.05$, $0.01$.}
 \centering
 \adjustbox{max width=\textwidth}{\input{tables/table_systems.tex}}
 \end{table}
 
 \begin{table}[h]
-\caption{Re-analysis of Chatziantoniou, Gabauer and Stenfors (2021): full-sample total connectedness index (\%) of daily changes in 1-year swap rates (USD, EUR, GBP, JPY; \cgsNobs{} days, \cgsStart--\cgsEnd), QVAR(1), $H=20$, by quantile and residual matrix. Closed form: Proposition~1 with $K=4$ at the estimated mean standardised offset (last column).}
+\caption{Re-analysis of \citet{chatziantoniou2021}: full-sample total connectedness index (\%) of daily changes in 1-year swap rates (USD, EUR, GBP, JPY; \cgsNobs{} days, \cgsStart--\cgsEnd), QVAR(1), $H=20$, by quantile and residual matrix. The index is $\mathrm{TCI}=100\,K^{-1}\sum_{i\ne j}\tilde\theta_{ij}$ as in the main text; the ``corrected'' index of the \texttt{ConnectednessApproach} package multiplies it by $K/(K-1)$. Quantile regressions are solved by iteratively reweighted least squares (statsmodels), not by the R \texttt{quantreg} routine that the package calls. Closed form: Proposition~2 with $K=4$ at the estimated mean standardised offset (last column).}
 \centering
 \adjustbox{max width=\textwidth}{\input{tables/table_cgs.tex}}
 \end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 
 \end{document}

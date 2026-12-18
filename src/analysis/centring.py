@@ -257,7 +257,7 @@ def _rolling_all(cfg, paths, sysdf, names, glob, india, p, window, step, taus, t
 
 
 def run_robustness(cfg: dict, paths: Paths, df: pd.DataFrame) -> pd.DataFrame:
-    """Episode tests on the tail index under alternative windows, steps and lag orders (Supporting Table S2)."""
+    """Episode tests on the tail index under alternative windows, steps and lag orders (Supporting Table S3)."""
     q = cfg["qvar"]
     sysdf, names, glob, india = system_frame(cfg, df)
     p, _ = select_lag(sysdf.to_numpy(), q["lag_candidates"])
