@@ -193,3 +193,12 @@ described as pre-registered, the rest as exploratory; the 2026 episode end is fi
 results); (8) one theorem counter (Corollary 1, Propositions 2-3, Corollary 4); bibliography fields corrected;
 supplement captions completed; journal figures: legends above the axes, black reference lines, RGB TIFFs written
 to paper_journal/figures by the code; (9) tests for the zero floor, IRLS vs exact LP, and the hash.
+
+**D29 (18-19 Dec) - Second- and third-round referee reports.** Commit 18fd330 (second round): introduction
+wording "shows a rise in four of five specifications"; ten uncited entries removed from the journal refs.bib
+(20 remain, all cited); `run_all.py` logs the number of quantile fits and of fits that reached the iteration
+limit; legends of Figures 2 and 5 moved above the panels; the centred slopes for import cover (B2) and reserves /
+short-term debt (B3) added to the reserves paragraph. No result file changed. Not done: the request to report
+swap-data source-to-target values at tau = 0.05/0.90 (the swap system has no source/target split, so no such
+values exist), and the optional descriptive-statistics table and journal reference checker. Still open and left
+to the authors: Zenodo DOI, title blocks, journal reference style, AI-use disclosure, cover-letter placeholders.
