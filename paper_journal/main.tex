@@ -26,16 +26,16 @@
 
 \title{Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets}
 \author{Hemang Varshney$^{1}$ and Nishant Sharma$^{2}$\\[4pt]
-\small $^{1}$[Affiliation, postal address]\\
-\small Email: [email] \quad ORCID: [0000-0000-0000-0000]\\[2pt]
-\small $^{2}$[Affiliation, postal address]\\
-\small Email: [email] \quad ORCID: [0000-0000-0000-0000]}
+\small $^{1}$University of Delhi, Delhi, India\\
+\small Email: \href{mailto:htv0825@gmail.com}{htv0825@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0008-1620-4055}{0009-0008-1620-4055}\\[2pt]
+\small $^{2}$University of Delhi, Delhi, India\\
+\small Email: \href{mailto:nishantsharmadks@gmail.com}{nishantsharmadks@gmail.com} \quad ORCID: \href{https://orcid.org/0009-0007-0765-4049}{0009-0007-0765-4049}}
 \date{}
 
 \begin{document}
 \maketitle
 \noindent\textbf{Short title:} Spurious tail spillovers in quantile connectedness\\
-\noindent\textbf{Corresponding author:} [Hemang Varshney / Nishant Sharma], [full postal address], [email], [telephone]\\
+\noindent\textbf{Corresponding author:} Hemang Varshney, University of Delhi, [full postal address], Delhi, India; \href{mailto:htv0825@gmail.com}{htv0825@gmail.com}; [telephone]\\
 \noindent\textbf{Code and data:} \url{https://github.com/hemv-857/reserve-tail-spillovers}
 
 \begin{abstract}
@@ -221,6 +221,9 @@ Quantile connectedness asks a good question: do shocks travel further on bad day
 \nolinenumbers
 \section*{Data availability statement}
 The code, configuration and derived results that support the findings of this study are openly available in Zenodo at [DOI to be added] \citep{replication2026}; the development version is at \url{https://github.com/hemv-857/reserve-tail-spillovers}. The study uses only publicly available data, retrieved on 16 December 2026; the first and last observation of each series are recorded in the repository's data manifest. Daily market series are from FRED \citep{fred2026}: the Cboe VIX (VIXCLS), the 10-year US Treasury yield (DGS10), the broad trade-weighted dollar index (DTWEXBGS, whose currency basket includes the rupee), the Brent spot price (DCOILBRENTEU) and the rupee--dollar noon buying rate (DEXINUS). Nifty 50 closing values and India VIX are from Yahoo Finance, tickers \texttt{\^{}NSEI} and \texttt{\^{}INDIAVIX} \citep{nse2026}. Reserve buffers use India's official reserve assets and forward positions from the IMF International Reserves and Foreign Currency Liquidity data (monthly, treated as known 35 days after the month end). The swap-rate data of \citet{chatziantoniou2021} are the \texttt{cgs2021} dataset of the R package \texttt{ConnectednessApproach} (version 1.0.4 on CRAN), which the code downloads and reads. The Cboe VIX, Nifty 50 and India VIX series are subject to their providers' terms and are not redistributed; the code downloads them, and all other inputs, from the original sources. The repository records the source, retrieval time and SHA-256 hash (with line endings normalised) of every raw file so that a fresh download can be compared with the data used here; if a source is unavailable and a fallback is used, the pipeline logs a warning and records the fallback in the manifest. After the data are downloaded, \texttt{make journal} rebuilds every result, table and figure of this paper.
+
+\section*{Acknowledgements}
+We thank Dhruv Sachdeva (University of Delhi; ORCID \href{https://orcid.org/0009-0008-8304-5285}{0009-0008-8304-5285}; \href{mailto:sachdevadhruv023@ce.du.ac.in}{sachdevadhruv023@ce.du.ac.in}) for contributions to this work.
 
 \section*{Funding statement}
 This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.

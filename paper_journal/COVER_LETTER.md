@@ -47,7 +47,7 @@ simple correction, a diagnostic benchmark and a single-file implementation.
 - The research received no specific funding, and the authors declare no conflict of interest.
 - Use of generative AI is disclosed in [the submission form / the acknowledgements], as the journal requires.
 
-Corresponding author: [name, affiliation, email].
+Corresponding author: Hemang Varshney, University of Delhi, Delhi, India (htv0825@gmail.com).
 
 Yours sincerely,
 

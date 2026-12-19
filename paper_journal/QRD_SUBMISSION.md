@@ -44,9 +44,11 @@ reproduced.
 
 **Funding:** None (no specific grant).
 
-**Authors:** Hemang Varshney and Nishant Sharma (enter both on the form; choose the presenting author).
+**Authors:** Hemang Varshney (corresponding; University of Delhi; htv0825@gmail.com; ORCID 0009-0008-1620-4055) and
+Nishant Sharma (University of Delhi; nishantsharmadks@gmail.com; ORCID 0009-0007-0765-4049). Enter both on the form and
+choose the presenting author. Dhruv Sachdeva (ORCID 0009-0008-8304-5285) is acknowledged as a contributor, not an author.
 
-**Still to fill in before submitting:** both authors' affiliations, emails and ORCIDs, the corresponding author, and the Zenodo DOI
+**Still to fill in before submitting:** the corresponding author's postal address and telephone, and the Zenodo DOI
 (title page, data availability statement and the replication-package reference (replication2026) of `main.tex`).
 
 ## Data release plan (for the data availability statement)
