@@ -46,7 +46,7 @@ simple correction, a diagnostic benchmark and a single-file implementation.
 - All data are public. Code, derived results and instructions are in the replication package (GitHub; archived on
   Zenodo, https://doi.org/10.5281/zenodo.25711619). The data availability statement is in the manuscript.
 - The research received no specific funding, and the authors declare no conflict of interest.
-- Use of generative AI is disclosed in [the submission form / the acknowledgements], as the journal requires.
+- Use of generative AI is disclosed in the Acknowledgements, as the journal requires.
 
 Corresponding author: Hemang Varshney, University of Delhi, Delhi, India (htv0825@gmail.com).
 

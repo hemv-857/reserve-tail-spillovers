@@ -4,7 +4,7 @@ Form: https://qrdconference.com/paper-submit.php. Deadline 20 December 2026.
 
 **Title:** Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets
 
-**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (23 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
+**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (24 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
 (if the form takes only one PDF, merge the two files).
 
 **Abstract (limit 300 words; see main.tex for the current text):**

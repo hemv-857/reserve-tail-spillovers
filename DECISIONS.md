@@ -207,4 +207,5 @@ to the authors: Zenodo DOI, title blocks, journal reference style, AI-use disclo
 the DOI; v1.0.1 is the same package with the all-versions DOI, 10.5281/zenodo.25711619, in the paper, reference list, README and
 CITATION.cff. The corresponding author's postal address and telephone are left off the public title page and go on the
 submission form. The cover letter, conference form contents and `JOURNAL_PLAN.md` are excluded from the archive
-(`.gitattributes`). No result changed. Still open: placement of the AI-use disclosure, journal reference style.
+(`.gitattributes`). v1.0.2 adds the AI-use disclosure to the
+Acknowledgements (same text as the QRD form). No result changed. Still open: journal reference style.
