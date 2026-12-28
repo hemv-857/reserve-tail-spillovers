@@ -40,7 +40,9 @@ simple correction, a diagnostic benchmark and a single-file implementation.
 
 **Statements.**
 - The manuscript is original. It has not been published and is not under consideration elsewhere.
-- The manuscript PDF is also included in the public replication archive cited below.
+- An earlier version has been submitted for presentation at the Conference on Quant, Risk & Data (QRD 2027, IIT
+  Bombay), which publishes no proceedings. The manuscript PDF is also included in the public replication archive
+  cited below.
 - All data are public. Code, derived results and instructions are in the replication package (GitHub; archived on
   Zenodo, https://doi.org/10.5281/zenodo.25711619). The data availability statement is in the manuscript.
 - The research received no specific funding, and the authors declare no conflict of interest.

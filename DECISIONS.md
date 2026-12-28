@@ -210,3 +210,13 @@ submission form. The cover letter, conference form contents and `JOURNAL_PLAN.md
 (`.gitattributes`). v1.0.2 adds the AI-use disclosure to the
 Acknowledgements (same text as the QRD form). v1.0.3 adds the acknowledgement of Dhruv Sachdeva and the affiliation to
 the conference paper and lists Dhruv Sachdeva as a contributor in the Zenodo metadata. No result changed. Still open: journal reference style.
+
+**D31 (28 Dec) - Verification before the QRD submission.** (1) All 14 raw series were downloaded again and match the
+data used, value for value, on every common date. (2) Every result was recomputed from the raw files in a clean copy with an empty
+cache and compared with the committed tables. (3) The static indices, rolling episode tests, rankings, pre-registered
+point estimates, buffer slopes, swap re-analysis and part of the Monte Carlo were re-derived with separately written
+code and an exact linear-programming solver. (4) DOIs were checked against Crossref. One caveat was found and
+added to the Limitations of the journal paper: the hit-based index depends on how zero residuals are classified; under
+the paper's definition all reported conclusions hold, but if zero residuals count as hits, the 2026 effect under the
+VAR(2) and the COVID-19 effect with 150-day windows are not significant (`verification/independent_check.py`,
+`results/tables/verification_episodes.csv`). The AI-use disclosure was added to the conference paper.

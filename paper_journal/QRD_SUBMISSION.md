@@ -1,37 +1,77 @@
-# QRD 2027 paper submission: form contents
+# QRD 2027 paper submission: answers for each form field
 
-Form: https://qrdconference.com/paper-submit.php. Deadline 20 December 2026.
+Conference on Quant, Risk & Data (QRD 2027), IIT Bombay, 5-6 March 2027. Form: https://qrdconference.com/paper-submit.php.
+**Deadline: 31 December 2026** (extended). Decisions by 20 January 2027; revised papers due 31 January 2027.
+Checked against the live form on 28 December 2026.
 
-**Title:** Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets
+**File to upload (one PDF, max 20 MB):** `QRD_submission/Varshney_Sharma_2026_QRD_Manuscript.pdf`, the manuscript followed by
+its Supporting Information.
 
-**Manuscript:** `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers.pdf` (24 pages). Supporting Information: `paper_journal/Varshney_Sharma_2026_Spurious_Tail_Spillovers_Supplement.pdf`
-(if the form takes only one PDF, merge the two files).
+## Author and presenter details
 
-**Abstract (limit 300 words; see main.tex for the current text):**
+| Field | Answer |
+|---|---|
+| Corresponding author's full name | Hemang Varshney |
+| Corresponding author's email | **To decide:** the form asks for an institutional address; the manuscript shows htv0825@gmail.com. Name and email must match the author list |
+| Institution | University of Delhi |
+| Department / Centre / School | **To fill in** |
+| City and country | Delhi, India |
+| Registration category | **To choose** |
+| ORCID iD | 0009-0008-1620-4055 |
+| Author type | I have coauthors |
+| Authors, in order | 1. Hemang Varshney, University of Delhi, India. 2. Nishant Sharma, University of Delhi, India (nishantsharmadks@gmail.com; ORCID 0009-0007-0765-4049) |
+| Presenting author and email | **To choose** (institutional address requested; the talk must be given in person) |
+
+## Paper and research details
+
+**Paper title:** Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets
+
+**Primary theme:** Financial Econometrics, Statistical Learning and Time Series Analysis
+
+**Secondary theme:** Risk Modelling, Financial Stability and Emerging Market Dynamics
+
+**Keywords:** quantile vector autoregression; spillover index; tail risk; variance decomposition; emerging markets
+
+**Research approach:** Mixed / other
+
+**Research abstract (247 words; limit 300):**
 
 Quantile connectedness is widely used to ask whether shocks spread across markets differently on bad days. It applies a variance decomposition to a quantile vector autoregression, often fed the uncentred second-moment matrix of the quantile residuals. Away from the median these residuals do not average zero, so the matrix carries a rank-one term of residual means, which the decomposition reads as a shock common to every variable. We give its effect in closed form: six unconnected variables with Gaussian shocks show total connectedness of 72.7% at the 5% and 95% quantiles and zero at the median, exactly at every horizon when dynamics run through own lags only. Simulations show that the uncentred index barely responds to true dependence; that centring restores the response but leaves an upward bias in short windows, which a block-bootstrap correction roughly halves for the centred index; and that only an index built on quantile-hit correlations detects dependence confined to one tail. Re-estimating a published study of interest-rate swaps, centring removes its tail U-shape and changes the leading transmitter in about half the rolling windows. For global spillovers to Indian markets over 2010–2026, the residual means account on average for 94% of the uncentred tail index. After centring, tail spillovers rose during the 2026 West Asia oil shock in every specification, and less consistently during the 2013 taper tantrum and, on the hit-based index, the COVID-19 shock. Researchers should centre the residuals, or at least report the offset-only benchmark, before interpreting tail connectedness.
 
-**Keywords (3-6):** quantile vector autoregression; spillover index; tail risk; variance decomposition; emerging markets
+**Research question / objective:** Does the usual uncentred residual covariance in quantile connectedness create spurious
+tail spillovers, how large are they, and do conclusions about global-to-India tail spillovers change once they are removed?
 
-**Primary theme:** Financial Econometrics, Statistical Learning, and Time Series Analysis
-**Secondary theme:** Risk Modelling, Financial Stability, and Emerging Market Dynamics
-**Research approach:** Mixed (methodological and empirical)
-**Publication status:** Unpublished
-**Journal interest (ASMBI):** Yes
+## Data and code availability
 
-**Research question:** Does the usual uncentred residual covariance in quantile connectedness create spurious tail
-spillovers, how large are they, and do conclusions about global-to-India tail spillovers change once they are
-removed?
+**Data availability:** Publicly available
 
-**Code:** https://github.com/hemv-857/reserve-tail-spillovers (archived: https://doi.org/10.5281/zenodo.25711619)
-**Data availability:** Public sources: FRED (VIXCLS, DGS10, DTWEXBGS, DCOILBRENTEU, DEXINUS), Yahoo Finance
-(^NSEI, ^INDIAVIX), IMF IRFCL and IMTS APIs, World Bank QEDS. Retrieval dates and SHA-256 hashes in
-`data/MANIFEST.csv`. Licences: public-domain or free-to-use statistical data; Yahoo Finance data subject to
-Yahoo's terms (not redistributed; the code downloads it).
-**Replication:** `pip install -r requirements.txt`; `python run_all.py` (full pipeline), then `make journal`
-(or the three commands in DECISIONS.md D26). Fixed seed in `config/config.yaml`.
+**Dataset sources / periods / licenses:** FRED (VIXCLS, DGS10, DTWEXBGS, DCOILBRENTEU, DEXINUS) and Yahoo Finance (^NSEI,
+^INDIAVIX), daily, January 2010 to 9 December 2026; IMF IRFCL, monthly, from October 2007; the cgs2021 swap-rate dataset of
+the R package ConnectednessApproach 1.0.4 (CRAN), daily, 2005-2020. The Cboe VIX, Nifty 50, India VIX and swap-rate series are subject
+to their providers' terms and are not redistributed; the code downloads them. The other series are public official statistics.
 
-**Generative-AI disclosure:**
+**Data URL / access note:** https://doi.org/10.5281/zenodo.25711619 (sources, retrieval times and SHA-256 hashes in data/MANIFEST.csv)
+
+**Did you use or develop computational code?** Yes
+
+**GitHub repository URL:** https://github.com/hemv-857/reserve-tail-spillovers
+
+**Replication instructions / commit information:** Release v1.0.4. Python 3.12. `pip install -r requirements.txt`;
+`python run_all.py` (full pipeline, about 75 minutes on 12 cores); then `python -m src.paper_numbers_journal` for the paper's numbers and
+tables (`make journal` also builds the PDFs). The random seed is fixed in config/config.yaml.
+
+## Research declarations
+
+**Publication status:** Preprint / working paper (the manuscript PDF is in the public Zenodo archive)
+
+**Related publication / preprint and overlap disclosure:** The manuscript PDF is included in the authors' public replication
+archive (https://doi.org/10.5281/zenodo.25711619). The same archive contains a companion working paper by the same authors, "Do Bigger
+Reserves Shield India in the Tails?", which uses the same data and reports the pre-registered episode test on the uncentred index and
+the test on the centred index. Neither paper has been published in a journal or proceedings.
+
+**Ethics and data permissions:** Approval is not required for this work
+
+**Generative AI disclosure:** Used for both presentation assistance and research. The full statement is in the Acknowledgements:
 
 We used Claude (Anthropic), a generative AI assistant, throughout this project. It helped us search for and
 check the related literature, pull the relevant findings and details out of those papers, and identify and
@@ -42,28 +82,10 @@ methods, reviewed every result, checked each reference against its source, and t
 the content. All numbers in the paper are produced by the code in the repository, so every result can be
 reproduced.
 
-**Funding:** None (no specific grant).
+**Interest in journal publication:** Yes. **To decide:** if the paper is sent to ASMBI first, tell the organisers, because it
+cannot be under consideration at two journals at once.
 
-**Authors:** Hemang Varshney (corresponding; University of Delhi; htv0825@gmail.com; ORCID 0009-0008-1620-4055) and
-Nishant Sharma (University of Delhi; nishantsharmadks@gmail.com; ORCID 0009-0007-0765-4049). Enter both on the form and
-choose the presenting author. Dhruv Sachdeva (ORCID 0009-0008-8304-5285) is acknowledged as a contributor, not an author.
+**Confirmations:** all coauthors approve; the work is original and accurately reported; consent to use of the information; publicity
+consent; at least one author will register, pay the fee and present in person. These are for the authors to confirm.
 
-**Zenodo DOI (all versions):** https://doi.org/10.5281/zenodo.25711619
-
-**Still to fill in before submitting:** the corresponding author's postal address and telephone. Enter them on the
-submission form; they are deliberately not in the public PDF.
-
-## Data release plan (for the data availability statement)
-
-1. Public GitHub repository with the code, `config/`, `tests/`, `data/MANIFEST.csv`, `results/` (derived
-   indices and tables), `paper_journal/` sources and a licence (code MIT; derived results CC BY 4.0).
-2. Do not commit third-party files whose terms restrict redistribution: `data/raw/auto/vix.csv` (Cboe via FRED),
-   `nifty.csv`, `india_vix.csv`, `inr_yahoo.csv` (Yahoo Finance / NSE), nor `data/processed/` and
-   `data/interim/`, which contain those levels. `python run_all.py` re-downloads and rebuilds them.
-   Freely reusable raw files (Fed and EIA series on FRED, IMF, World Bank) may be committed.
-3. Tag a release (e.g. `v1.0-submission`) and archive it in Zenodo through its GitHub integration to get a DOI.
-4. Put the GitHub URL and DOI into `main.tex` (title page, data availability statement) and `refs.bib`
-   (`replication2026`), rebuild with `make journal`.
-5. Check: clone the release into an empty folder, run the pipeline, and confirm the hashes in the
-   MANIFEST and the numbers in `paper_journal/tables/macros.tex` (vendors can revise history, so a hash
-   mismatch on a re-download is expected to be rare but possible; note it in the README).
+Dhruv Sachdeva (ORCID 0009-0008-8304-5285) is acknowledged as a contributor, not an author.

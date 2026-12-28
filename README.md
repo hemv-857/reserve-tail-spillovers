@@ -96,6 +96,7 @@ src/viz/                  figures and LaTeX tables
 src/paper_numbers.py      macros for every number in the conference paper (paper_numbers_journal.py: journal)
 software/centred_qconnect.py  single-file quantile connectedness with uncentred/centred/hit residual matrices
                           and the offset-only benchmark (numpy + statsmodels); tested in tests/test_software.py
+verification/independent_check.py  episode tests of Table S3 re-derived with an exact solver and no code from src/
 tests/                    alignment/no look-ahead, buffers, schemas, QVAR validation, models
 results/                  tables (CSV/JSON/TeX), figures (PDF/PNG), logs
 paper/                    conference paper: main.tex, sections/, refs.bib, generated tables/ and figures/

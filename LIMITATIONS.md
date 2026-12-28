@@ -36,5 +36,6 @@
     robustness) are many; only the pre-registered families P1-P4 carry Holm-adjusted inference.
 12. **External validity.** One country, one policy regime (managed float with heavy intervention); results need not
     carry over to other emerging markets or to India after 2026. The planned peer-country panel was not run.
-13. **Conference format.** The QRD 2027 call for papers could not be found online; the authors confirmed on 16 Dec 2026
-    that QRD 2027 is presentation-only (no proceedings). Length and template must still be checked.
+13. **Zero residuals in the hit-based index.** In 200-day windows the hit-based index depends on whether observations
+    fitted exactly count as hits. With an exact solver, two robustness cells (2026 under the VAR(2); COVID-19 with
+    150-day windows) lose significance if they do (`verification/independent_check.py`).
