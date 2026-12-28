@@ -1,6 +1,6 @@
 # Cover letter (ASMBI submission)
 
-[Date]
+28 December 2026
 
 Dear Editors,
 
@@ -41,9 +41,10 @@ simple correction, a diagnostic benchmark and a single-file implementation.
 **Statements.**
 - The manuscript is original. It has not been published and is not under consideration elsewhere.
 - An earlier version is to be presented at the Quantitative Research and Data Conference (QRD 2027, IIT Bombay),
-  which publishes no proceedings. [If posted: a preprint is available at SSRN/arXiv, (link).]
+  which publishes no proceedings. The manuscript PDF is also included in the public
+  replication archive cited below.
 - All data are public. Code, derived results and instructions are in the replication package (GitHub; archived on
-  Zenodo, DOI [to be added]). The data availability statement is in the manuscript.
+  Zenodo, https://doi.org/10.5281/zenodo.25711619). The data availability statement is in the manuscript.
 - The research received no specific funding, and the authors declare no conflict of interest.
 - Use of generative AI is disclosed in [the submission form / the acknowledgements], as the journal requires.
 

@@ -1,5 +1,7 @@
 # Do Bigger Reserves Shield India in the Tails?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25711619.svg)](https://doi.org/10.5281/zenodo.25711619)
+
 Code, data provenance and paper for a study of how global shocks (VIX, US 10-year yield, dollar, Brent) reach
 the Indian rupee and equities in the tails (2010-2026), whether a larger reserve buffer is associated with
 weaker tail transmission, and whether a buffer net of the RBI's forward book does better than headline reserves.

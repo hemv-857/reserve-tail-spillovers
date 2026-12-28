@@ -11,7 +11,8 @@ authors:
     given-names: Nishant
     affiliation: University of Delhi
     orcid: "https://orcid.org/0009-0007-0765-4049"
-version: 1.0.0
+version: 1.0.1
+doi: 10.5281/zenodo.25711619
 date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/hemv-857/reserve-tail-spillovers"

@@ -23,7 +23,7 @@ Quantile connectedness is widely used to ask whether shocks spread across market
 spillovers, how large are they, and do conclusions about global-to-India tail spillovers change once they are
 removed?
 
-**Code:** https://github.com/hemv-857/reserve-tail-spillovers
+**Code:** https://github.com/hemv-857/reserve-tail-spillovers (archived: https://doi.org/10.5281/zenodo.25711619)
 **Data availability:** Public sources: FRED (VIXCLS, DGS10, DTWEXBGS, DCOILBRENTEU, DEXINUS), Yahoo Finance
 (^NSEI, ^INDIAVIX), IMF IRFCL and IMTS APIs, World Bank QEDS. Retrieval dates and SHA-256 hashes in
 `data/MANIFEST.csv`. Licences: public-domain or free-to-use statistical data; Yahoo Finance data subject to
@@ -48,8 +48,10 @@ reproduced.
 Nishant Sharma (University of Delhi; nishantsharmadks@gmail.com; ORCID 0009-0007-0765-4049). Enter both on the form and
 choose the presenting author. Dhruv Sachdeva (ORCID 0009-0008-8304-5285) is acknowledged as a contributor, not an author.
 
-**Still to fill in before submitting:** the corresponding author's postal address and telephone, and the Zenodo DOI
-(title page, data availability statement and the replication-package reference (replication2026) of `main.tex`).
+**Zenodo DOI (all versions):** https://doi.org/10.5281/zenodo.25711619
+
+**Still to fill in before submitting:** the corresponding author's postal address and telephone. Enter them on the
+submission form; they are deliberately not in the public PDF.
 
 ## Data release plan (for the data availability statement)
 
