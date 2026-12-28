@@ -208,4 +208,5 @@ the DOI; v1.0.1 is the same package with the all-versions DOI, 10.5281/zenodo.25
 CITATION.cff. The corresponding author's postal address and telephone are left off the public title page and go on the
 submission form. The cover letter, conference form contents and `JOURNAL_PLAN.md` are excluded from the archive
 (`.gitattributes`). v1.0.2 adds the AI-use disclosure to the
-Acknowledgements (same text as the QRD form). No result changed. Still open: journal reference style.
+Acknowledgements (same text as the QRD form). v1.0.3 adds the acknowledgement of Dhruv Sachdeva and the affiliation to
+the conference paper and lists Dhruv Sachdeva as a contributor in the Zenodo metadata. No result changed. Still open: journal reference style.

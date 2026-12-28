@@ -23,5 +23,13 @@
     "variance decomposition",
     "emerging markets"
   ],
-  "language": "eng"
+  "language": "eng",
+  "contributors": [
+    {
+      "name": "Sachdeva, Dhruv",
+      "affiliation": "University of Delhi",
+      "orcid": "0009-0008-8304-5285",
+      "type": "Other"
+    }
+  ]
 }
