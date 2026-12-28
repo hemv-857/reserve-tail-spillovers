@@ -53,26 +53,3 @@ Corresponding author: Hemang Varshney, University of Delhi, Delhi, India (htv082
 Yours sincerely,
 
 Hemang Varshney and Nishant Sharma
-
----
-
-## Possible reviewers (check before submitting)
-
-These names come from the literature the paper builds on. Before listing anyone, confirm each person's current
-affiliation and institutional email on their university page, and check there is no conflict of interest:
-co-authorship, the same institution, or a close working relationship in the last few years. No emails are filled
-in here on purpose.
-
-| Name | Affiliation (to verify) | Why relevant |
-|---|---|---|
-| Matthew Greenwood-Nimmo | University of Melbourne | Co-developer of quantile connectedness (Ando, Greenwood-Nimmo and Shin, 2022) |
-| Tomohiro Ando | University of Melbourne | Same; quantile VAR methodology |
-| Kamil Yilmaz | Koç University | Co-developer of the connectedness framework (Diebold and Yilmaz) |
-| Roberto Casarin or another time-series econometrician | [choose] | Quantile and tail-dependence econometrics |
-
-Notes:
-- David Gabauer (ConnectednessApproach; co-author of the re-analysed study) and Massimiliano Caporin (Bonaccolto
-  et al., 2026) are directly involved in work the paper discusses. Listing them as suggested reviewers could look
-  like a conflict either way, so leave the choice to the editor.
-- Szczepan Urjasz (Urjasz, 2026) works on the same problem. Leave him off the suggested list unless the journal
-  asks for closely related experts.
