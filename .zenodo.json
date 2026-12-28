@@ -1,0 +1,27 @@
+{
+  "title": "Replication code and data for \"Spurious tail spillovers in quantile connectedness\"",
+  "upload_type": "software",
+  "description": "<p>Code, configuration, derived results and manuscript for the paper \"Spurious tail spillovers in quantile connectedness: a closed form, simulation evidence and global shocks to Indian markets\" by Hemang Varshney and Nishant Sharma.</p><p>Quantile connectedness is often computed from the uncentred second-moment matrix of the quantile residuals. Away from the median these residuals do not average zero, and the resulting rank-one term is read by the variance decomposition as a common shock. The package contains the closed-form results and their unit tests, the Monte Carlo simulations, a re-analysis of a published study of interest-rate swaps, the application to global shocks and Indian markets (2010-2026), and a single-file Python implementation (software/centred_qconnect.py).</p><p>Series whose terms restrict redistribution (Cboe VIX, Nifty 50, India VIX, swap rates) are not included; the code downloads them from the original sources, and data/MANIFEST.csv records source, retrieval time and SHA-256 hash. The code is under the MIT licence; data remain under the terms of their providers.</p>",
+  "creators": [
+    {
+      "name": "Varshney, Hemang",
+      "affiliation": "University of Delhi",
+      "orcid": "0009-0008-1620-4055"
+    },
+    {
+      "name": "Sharma, Nishant",
+      "affiliation": "University of Delhi",
+      "orcid": "0009-0007-0765-4049"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "quantile vector autoregression",
+    "spillover index",
+    "tail risk",
+    "variance decomposition",
+    "emerging markets"
+  ],
+  "language": "eng"
+}

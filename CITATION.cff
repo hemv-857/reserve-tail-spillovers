@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: 'Replication code and data for "Spurious tail spillovers in quantile connectedness"'
+authors:
+  - family-names: Varshney
+    given-names: Hemang
+    affiliation: University of Delhi
+    orcid: "https://orcid.org/0009-0008-1620-4055"
+  - family-names: Sharma
+    given-names: Nishant
+    affiliation: University of Delhi
+    orcid: "https://orcid.org/0009-0007-0765-4049"
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+repository-code: "https://github.com/hemv-857/reserve-tail-spillovers"
+keywords:
+  - quantile vector autoregression
+  - spillover index
+  - tail risk
+  - variance decomposition
+  - emerging markets
